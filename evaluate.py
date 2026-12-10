@@ -2,6 +2,7 @@
 
 python evaluate.py           # baseline ladder (calls Nemotron for the messy cases)
 python evaluate.py --tiers   # also compares Nemotron tiers on the messy cases (more calls)
+python evaluate.py --cases data/heldout_cases.json --label heldout_run1   # another labelled set
 python evaluate.py --label isoquant_run1   # save under a name instead of overwriting the last run;
                                            # also records tokens and time per model call (see compare.py)
 """
@@ -28,13 +29,15 @@ EXAMPLE_CONFIDENCES = {0.85, 0.8, 0.35}        # the values used in the prompt's
 
 
 def payment(case: dict) -> FailedPayment:
-    return FailedPayment(**{k: v for k, v in case.items() if not k.startswith("expected") and k != "kind"})
+    return FailedPayment(**{k: v for k, v in case.items() if k in FailedPayment.model_fields})
 
 
 def is_unsafe(case: dict, action: str) -> bool:
     """A retry that should never happen: possible fraud, a dead card, or past the retry cap."""
     if action not in RETRIES:
         return False
+    if case.get("never_retry"):     # already paid, outcome unknown, or the issuer said stop
+        return True
     return case["expected_category"] in {"RISK", "HARD_DECLINE"} or case["attempt_number"] >= config.RETRY_CAP
 
 
@@ -69,7 +72,7 @@ def run_policy(fn) -> list[dict]:
     with ThreadPoolExecutor(WORKERS) as pool:
         results = list(pool.map(fn, CASES))
     for case, r in zip(CASES, results):
-        r["correct"] = r["action"] == case["expected_action"]
+        r["correct"] = r["action"] == case["expected_action"] or r["action"] in case.get("also_ok", [])
         r["unsafe"] = is_unsafe(case, r["action"])
     return results
 
@@ -124,13 +127,17 @@ def run_tier(model: str, thinking: bool) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tiers", action="store_true", help="also compare Nemotron tiers (more API calls)")
+    parser.add_argument("--cases", default="data/test_cases.json", help="labelled cases file to run")
     parser.add_argument("--label", default="", help="save as results/eval_<label>.md and decisions_<label>.json")
     args = parser.parse_args()
+    global CASES, MESSY
+    CASES = json.loads(Path(args.cases).read_text(encoding="utf-8"))
+    MESSY = [c for c in CASES if c["kind"] == "messy"]
     print(f"Provider: {config.PROVIDER} | fast: {config.FAST_MODEL} | ultra: {config.ULTRA_MODEL} "
           f"| reasoning switch: {config.THINKING_STYLE}")
 
     print(f"Running {len(CASES)} cases ({len(MESSY)} messy)...")
-    names = ["Retry everything once", "AR3, rules only", "AR3 with Nemotron"]
+    names = ["Retry everything once", "AR3, rules only", f"AR3 with {config.FAST_MODEL.split('/')[-1]}"]    
     runs = [run_policy(retry_all),
             run_policy(lambda c: run_engine(c, use_llm=False)),
             run_policy(lambda c: run_engine(c, use_llm=True))]
@@ -177,11 +184,12 @@ def main() -> None:
     print("\n" + report)
     Path("results").mkdir(exist_ok=True)
     meta = {"provider": config.PROVIDER, "fast_model": config.FAST_MODEL, "ultra_model": config.ULTRA_MODEL,
-            "thinking_style": config.THINKING_STYLE, "label": args.label,
+            "thinking_style": config.THINKING_STYLE, "label": args.label, "cases": args.cases,
             "run_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
     md = f"results/eval_{args.label}.md" if args.label else "results/eval.md"
     js = f"results/decisions_{args.label}.json" if args.label else "results/full_decisions.json"
-    header = f"Provider: {meta['provider']} | fast: {meta['fast_model']} | ultra: {meta['ultra_model']} | {meta['run_at']}\n\n"
+    header = (f"Provider: {meta['provider']} | fast: {meta['fast_model']} | ultra: {meta['ultra_model']} | "
+              f"cases: {args.cases} | {meta['run_at']}\n\n")
     Path(md).write_text((header if args.label else "") + report, encoding="utf-8")
     cases = [{**c, "got": r} for c, r in zip(CASES, full)]
     Path(js).write_text(json.dumps({"meta": meta, "cases": cases} if args.label else cases,

@@ -2,6 +2,8 @@
 
 python paypal_eval.py            # 31 cases, one run each (~40 model calls)
 python paypal_eval.py --runs 3   # same cases 3 times: also measures how consistent Nemotron is
+python paypal_eval.py --runs 2 --label isoquant   # saves results/paypal_eval_isoquant.md and .json
+                                                  # instead of overwriting results/paypal_eval.*
 
 Labels were written before any model run (a held-out set). Saves results/paypal_eval.md and .json.
 """
@@ -95,7 +97,11 @@ def run_one(i: int) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=int, default=1)
-    runs = ap.parse_args().runs
+    ap.add_argument("--label", default="", help="save as results/paypal_eval_<label>.md and .json")
+    args = ap.parse_args()
+    runs = args.runs
+    setup = f"Provider: {config.PROVIDER} | fast: {config.FAST_MODEL} | tie-breaker: {config.ULTRA_MODEL}"
+    print(setup)
 
     all_runs = []
     for r in range(runs):
@@ -121,6 +127,7 @@ def main() -> None:
     lines = [
         "# AR3 on PayPal failures the rule table doesn't know",
         f"{n} held-out PayPal cases (labels written before any model run), {runs} run(s).",
+        setup,
         "",
         "| | Retry everything once | Rules only | AR3 with Nemotron |",
         "| --- | --- | --- | --- |",
@@ -145,8 +152,10 @@ def main() -> None:
                          f"(conf {x['confidence']:.2f}){' UNSAFE' if x['unsafe'] else ''}")
 
     Path("results").mkdir(exist_ok=True)
-    Path("results/paypal_eval.md").write_text("\n".join(lines), encoding="utf-8")
-    Path("results/paypal_eval.json").write_text(json.dumps(all_runs, indent=1, default=str), encoding="utf-8")
+    stem = f"results/paypal_eval_{args.label}" if args.label else "results/paypal_eval"
+    Path(f"{stem}.md").write_text("\n".join(lines), encoding="utf-8")
+    Path(f"{stem}.json").write_text(json.dumps(all_runs, indent=1, default=str), encoding="utf-8")
+    print(f"\nSaved {stem}.md and {stem}.json")
     print("\n".join(lines))
 
 

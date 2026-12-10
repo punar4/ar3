@@ -1,0 +1,287 @@
+payment_id,method,channel,attempt,error_code,error_reason,error_description,expected_category,expected_action,also_ok,never_retry,doc_source
+ho_001,CARD,LIVE_CHECKOUT,1,authentication_required,,Your card was declined. This transaction requires authentication.,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_002,CARD,RECURRING,1,authentication_required,,Your card was declined. This transaction requires authentication.,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/codes
+ho_003,CARD,LIVE_CHECKOUT,1,call_issuer,,Your card was declined.,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/codes
+ho_004,CARD,RECURRING,1,call_issuer,,Your card was declined.,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/codes
+ho_005,CARD,LIVE_CHECKOUT,1,card_not_supported,,Your card does not support this type of purchase.,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_006,CARD,RECURRING,1,card_not_supported,,Your card does not support this type of purchase.,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/codes
+ho_007,CARD,LIVE_CHECKOUT,1,card_velocity_exceeded,,Your card was declined.,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_008,CARD,RECURRING,1,card_velocity_exceeded,,Your card was declined.,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/codes
+ho_009,CARD,LIVE_CHECKOUT,1,currency_not_supported,,Your card does not support this currency.,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_010,CARD,RECURRING,1,currency_not_supported,,Your card does not support this currency.,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/codes
+ho_011,CARD,LIVE_CHECKOUT,1,do_not_honor,,Your card was declined.,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/codes
+ho_012,CARD,RECURRING,1,do_not_honor,,Your card was declined.,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/codes
+ho_013,CARD,LIVE_CHECKOUT,1,duplicate_transaction,,Your card was declined.,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://docs.stripe.com/declines/codes
+ho_014,CARD,RECURRING,1,duplicate_transaction,,Your card was declined.,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://docs.stripe.com/declines/codes
+ho_015,CARD,LIVE_CHECKOUT,1,expired_card,,Your card has expired.,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_016,CARD,RECURRING,1,expired_card,,Your card has expired.,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/codes
+ho_017,CARD,LIVE_CHECKOUT,1,fraudulent,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_018,CARD,RECURRING,1,fraudulent,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_019,CARD,LIVE_CHECKOUT,1,incorrect_cvc,,Your card's security code is incorrect.,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_020,CARD,RECURRING,1,incorrect_cvc,,Your card's security code is incorrect.,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/codes
+ho_021,CARD,LIVE_CHECKOUT,1,incorrect_number,,Your card number is incorrect.,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_022,CARD,RECURRING,1,incorrect_number,,Your card number is incorrect.,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/codes
+ho_023,CARD,LIVE_CHECKOUT,1,insufficient_funds,,Your card has insufficient funds.,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_024,CARD,RECURRING,1,insufficient_funds,,Your card has insufficient funds.,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/codes
+ho_025,CARD,RECURRING,3,insufficient_funds,,Your card has insufficient funds.,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/codes
+ho_026,CARD,LIVE_CHECKOUT,1,invalid_account,,Your card was declined.,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_027,CARD,RECURRING,1,invalid_account,,Your card was declined.,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/codes
+ho_028,CARD,LIVE_CHECKOUT,1,issuer_not_available,,Your card was declined.,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_029,CARD,RECURRING,1,issuer_not_available,,Your card was declined.,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/codes
+ho_030,CARD,RECURRING,3,issuer_not_available,,Your card was declined.,ISSUER_TEMPORARY,STOP,,False,https://docs.stripe.com/declines/codes
+ho_031,CARD,LIVE_CHECKOUT,1,stolen_card,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_032,CARD,RECURRING,1,stolen_card,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_033,CARD,LIVE_CHECKOUT,1,pickup_card,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_034,CARD,RECURRING,1,pickup_card,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_035,CARD,LIVE_CHECKOUT,1,merchant_blacklist,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_036,CARD,RECURRING,1,merchant_blacklist,,Your card was declined.,RISK,STOP,,False,https://docs.stripe.com/declines/codes
+ho_037,CARD,LIVE_CHECKOUT,1,new_account_information_available,,Your card was declined.,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_038,CARD,RECURRING,1,new_account_information_available,,Your card was declined.,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/codes
+ho_039,CARD,RECURRING,1,no_action_taken,,Your card was declined.,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/codes
+ho_040,CARD,LIVE_CHECKOUT,1,pin_try_exceeded,,Your card was declined.,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_041,CARD,RECURRING,1,pin_try_exceeded,,Your card was declined.,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/codes
+ho_042,CARD,RECURRING,1,processing_error,,An error occurred while processing your card. Try again in a little bit.,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/codes
+ho_043,CARD,RECURRING,1,reenter_transaction,,Your card was declined.,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/codes
+ho_044,CARD,LIVE_CHECKOUT,1,withdrawal_count_limit_exceeded,,Your card was declined.,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/codes
+ho_045,CARD,RECURRING,1,withdrawal_count_limit_exceeded,,Your card was declined.,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/codes
+ho_046,CARD,LIVE_CHECKOUT,1,2000,,Do Not Honor,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_047,CARD,RECURRING,1,2000,,Do Not Honor,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_048,CARD,LIVE_CHECKOUT,1,2001,,Insufficient Funds,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_049,CARD,RECURRING,1,2001,,Insufficient Funds,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_050,CARD,LIVE_CHECKOUT,1,2002,,Limit Exceeded,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_051,CARD,RECURRING,1,2002,,Limit Exceeded,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_052,CARD,LIVE_CHECKOUT,1,2003,,Cardholder's Activity Limit Exceeded,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_053,CARD,RECURRING,1,2003,,Cardholder's Activity Limit Exceeded,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_054,CARD,LIVE_CHECKOUT,1,2004,,Expired Card,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_055,CARD,RECURRING,1,2004,,Expired Card,HARD_DECLINE,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_056,CARD,LIVE_CHECKOUT,1,2007,,No Account,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_057,CARD,RECURRING,1,2007,,No Account,HARD_DECLINE,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_058,CARD,LIVE_CHECKOUT,1,2009,,No Such Issuer,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_059,CARD,RECURRING,1,2009,,No Such Issuer,HARD_DECLINE,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_060,CARD,LIVE_CHECKOUT,1,2010,,Card Issuer Declined CVV,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_061,CARD,RECURRING,1,2010,,Card Issuer Declined CVV,CUSTOMER_ACTION,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_062,CARD,LIVE_CHECKOUT,1,2012,,Processor Declined - Possible Lost Card,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_063,CARD,RECURRING,1,2012,,Processor Declined - Possible Lost Card,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_064,CARD,LIVE_CHECKOUT,1,2013,,Processor Declined - Possible Stolen Card,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_065,CARD,RECURRING,1,2013,,Processor Declined - Possible Stolen Card,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_066,CARD,LIVE_CHECKOUT,1,2014,,Processor Declined - Fraud Suspected,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_067,CARD,RECURRING,1,2014,,Processor Declined - Fraud Suspected,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_068,CARD,LIVE_CHECKOUT,1,2016,,Duplicate Transaction,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_069,CARD,RECURRING,1,2016,,Duplicate Transaction,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_070,CARD,RECURRING,1,2017,,Cardholder Stopped Billing,HARD_DECLINE,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_071,CARD,RECURRING,1,2018,,Cardholder Stopped All Billing,HARD_DECLINE,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_072,CARD,LIVE_CHECKOUT,1,2038,,Processor Declined,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_073,CARD,RECURRING,1,2038,,Processor Declined,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_074,CARD,LIVE_CHECKOUT,1,2046,,Declined,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_075,CARD,RECURRING,1,2046,,Declined,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_076,CARD,LIVE_CHECKOUT,1,2047,,Call Issuer. Pick Up Card,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_077,CARD,RECURRING,1,2047,,Call Issuer. Pick Up Card,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_078,CARD,LIVE_CHECKOUT,1,2053,,Card reported as lost or stolen,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_079,CARD,RECURRING,1,2053,,Card reported as lost or stolen,RISK,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_080,CARD,LIVE_CHECKOUT,1,2099,,Cardholder Authentication Required,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_081,CARD,RECURRING,1,2099,,Cardholder Authentication Required,CUSTOMER_ACTION,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_082,CARD,LIVE_CHECKOUT,1,2102,,Incorrect PIN,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_083,CARD,RECURRING,1,2102,,Incorrect PIN,CUSTOMER_ACTION,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_084,CARD,LIVE_CHECKOUT,1,2107,,Card Not Activated,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_085,CARD,RECURRING,1,2107,,Card Not Activated,CUSTOMER_ACTION,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_086,CARD,LIVE_CHECKOUT,1,2108,,Closed Card,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_087,CARD,RECURRING,1,2108,,Closed Card,HARD_DECLINE,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_088,CARD,LIVE_CHECKOUT,1,3000,,Processor Network Unavailable - Try Again,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_089,CARD,RECURRING,1,3000,,Processor Network Unavailable - Try Again,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_090,CARD,LIVE_CHECKOUT,3,3000,,Processor Network Unavailable - Try Again,GATEWAY_TEMPORARY,STOP,,False,https://developer.paypal.com/braintree/articles/control-panel/transactions/declines
+ho_091,UPI,LIVE_CHECKOUT,1,ZA,,Transaction Declined By Customer,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_092,UPI,RECURRING,1,ZA,,Transaction Declined By Customer,CUSTOMER_ACTION,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_093,UPI,LIVE_CHECKOUT,1,ZE,,Transaction Not Permitted To VPA by the PSP,HARD_DECLINE,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_094,UPI,RECURRING,1,ZE,,Transaction Not Permitted To VPA by the PSP,HARD_DECLINE,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_095,UPI,LIVE_CHECKOUT,1,Z6,,Number Of PIN Tries Exceeded,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_096,UPI,RECURRING,1,Z6,,Number Of PIN Tries Exceeded,CUSTOMER_ACTION,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_097,UPI,LIVE_CHECKOUT,1,ZH,,Invalid Virtual Address,HARD_DECLINE,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_098,UPI,RECURRING,1,ZH,,Invalid Virtual Address,HARD_DECLINE,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_099,UPI,RECURRING,1,U28,,PSP Not Available,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_100,UPI,LIVE_CHECKOUT,1,UT,,Remitter/Issuer Unavailable (Timeout),ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_101,UPI,RECURRING,1,UT,,Remitter/Issuer Unavailable (Timeout),ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_102,UPI,LIVE_CHECKOUT,1,ZG,,VPA Restricted By Customer,HARD_DECLINE,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_103,UPI,RECURRING,1,ZG,,VPA Restricted By Customer,HARD_DECLINE,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_104,UPI,LIVE_CHECKOUT,1,Z7,,Transaction Frequency Limit Exceeded As Set By Remitting Member,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_105,UPI,RECURRING,1,Z7,,Transaction Frequency Limit Exceeded As Set By Remitting Member,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_106,UPI,LIVE_CHECKOUT,1,XH,,Account Does Not Exist,HARD_DECLINE,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_107,UPI,RECURRING,1,XH,,Account Does Not Exist,HARD_DECLINE,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_108,UPI,LIVE_CHECKOUT,1,AM,,MPIN Not Set By Customer,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_109,UPI,RECURRING,1,AM,,MPIN Not Set By Customer,CUSTOMER_ACTION,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_110,UPI,RECURRING,1,YE,,Remitting Account Blocked/Frozen,HARD_DECLINE,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_111,UPI,LIVE_CHECKOUT,1,B1,,Registered Mobile Number Linked To The Account Has Been Changed/Removed,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_112,UPI,RECURRING,1,B1,,Registered Mobile Number Linked To The Account Has Been Changed/Removed,CUSTOMER_ACTION,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_113,UPI,LIVE_CHECKOUT,1,BT,,Acquirer/Beneficiary Unavailable (Timeout),GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_114,UPI,RECURRING,1,BT,,Acquirer/Beneficiary Unavailable (Timeout),GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_115,UPI,RECURRING,3,BT,,Acquirer/Beneficiary Unavailable (Timeout),GATEWAY_TEMPORARY,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_116,UPI,LIVE_CHECKOUT,1,YD,,Do Not Honour (BENEFICIARY),UNKNOWN,HUMAN_REVIEW,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_117,UPI,RECURRING,1,YD,,Do Not Honour (BENEFICIARY),UNKNOWN,HUMAN_REVIEW,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_118,UPI,RECURRING,1,U09,,Reqauth Time Out For Pay,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_119,UPI,RECURRING,1,U18,,Request Authorisation Acknowledgment Is Not Received,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_120,UPI,LIVE_CHECKOUT,1,XB,,BANK_TECHNICAL_ISSUE,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_121,UPI,RECURRING,1,XB,,BANK_TECHNICAL_ISSUE,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_122,UPI,LIVE_CHECKOUT,1,U03,,TXN_LIMIT_BREACHED: limit for a single transaction exceeded,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_123,UPI,RECURRING,1,U03,,TXN_LIMIT_BREACHED: limit for a single transaction exceeded,CUSTOMER_ACTION,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_124,UPI,LIVE_CHECKOUT,1,K1,,TXN_BLOCKED: declined by the remitter bank on security grounds,RISK,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_125,UPI,RECURRING,1,K1,,TXN_BLOCKED: declined by the remitter bank on security grounds,RISK,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_126,UPI,LIVE_CHECKOUT,1,ZX,,ACCOUNT_INACTIVE,HARD_DECLINE,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_127,UPI,RECURRING,1,ZX,,ACCOUNT_INACTIVE,HARD_DECLINE,STOP,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_128,UPI,LIVE_CHECKOUT,1,U90,,BANK_TECHNICAL_ISSUE,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_129,UPI,RECURRING,1,U90,,BANK_TECHNICAL_ISSUE,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_130,UPI,LIVE_CHECKOUT,1,IE,,INSUFFICIENT_BALANCE,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_131,UPI,RECURRING,1,IE,,INSUFFICIENT_BALANCE,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,"NPCI UPI response codes, as listed by Zerodha support and PhonePe PG docs"
+ho_132,NETBANKING,LIVE_CHECKOUT,1,GATEWAY_ERROR,bank_technical_error,Payment failed due to a technical error at the bank,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_133,NETBANKING,RECURRING,1,GATEWAY_ERROR,bank_technical_error,Payment failed due to a technical error at the bank,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_134,CARD,LIVE_CHECKOUT,1,GATEWAY_ERROR,gateway_technical_error,Payment failed due to a technical error at the gateway,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://razorpay.com/docs/errors/payments/list
+ho_135,CARD,RECURRING,1,GATEWAY_ERROR,gateway_technical_error,Payment failed due to a technical error at the gateway,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_136,CARD,LIVE_CHECKOUT,1,GATEWAY_ERROR,issuer_technical_error,Payment failed due to a technical error at the card issuer,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_137,CARD,RECURRING,1,GATEWAY_ERROR,issuer_technical_error,Payment failed due to a technical error at the card issuer,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_138,UPI,LIVE_CHECKOUT,1,GATEWAY_ERROR,payment_declined_due_to_high_traffic,Payment declined because of high traffic; retry after some time,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://razorpay.com/docs/errors/payments/list
+ho_139,UPI,RECURRING,1,GATEWAY_ERROR,payment_declined_due_to_high_traffic,Payment declined because of high traffic; retry after some time,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_140,UPI,LIVE_CHECKOUT,1,GATEWAY_ERROR,invalid_response_from_gateway,Gateway returned an invalid response,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://razorpay.com/docs/errors/payments/list
+ho_141,UPI,RECURRING,1,GATEWAY_ERROR,invalid_response_from_gateway,Gateway returned an invalid response,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_142,NETBANKING,LIVE_CHECKOUT,1,GATEWAY_ERROR,bank_not_available,The bank is not available at the moment,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_143,NETBANKING,RECURRING,1,GATEWAY_ERROR,bank_not_available,The bank is not available at the moment,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_144,NETBANKING,LIVE_CHECKOUT,1,GATEWAY_ERROR,bank_cutoff_in_progress,The bank's cut-off processing is in progress,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_145,NETBANKING,RECURRING,1,GATEWAY_ERROR,bank_cutoff_in_progress,The bank's cut-off processing is in progress,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_146,CARD,LIVE_CHECKOUT,1,SERVER_ERROR,server_error,The gateway faced an internal problem completing the request,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://razorpay.com/docs/errors/payments/list
+ho_147,CARD,RECURRING,1,SERVER_ERROR,server_error,The gateway faced an internal problem completing the request,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_148,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,incorrect_otp,Customer entered an incorrect OTP,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_149,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,otp_expired,The OTP expired before the customer entered it,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_150,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,otp_attempts_exceeded,Customer exceeded the allowed OTP attempts,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_151,UPI,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,payment_cancelled,Customer cancelled the payment,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_152,UPI,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,payment_timed_out,Customer did not complete the payment within the time limit,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_153,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,international_transaction_not_allowed,International transactions are not enabled on this card,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_154,CARD,RECURRING,1,BAD_REQUEST_ERROR,international_transaction_not_allowed,International transactions are not enabled on this card,CUSTOMER_ACTION,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_155,UPI,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,transaction_daily_limit_exceeded,Customer's daily transaction amount limit is used up,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_156,UPI,RECURRING,1,BAD_REQUEST_ERROR,transaction_daily_limit_exceeded,Customer's daily transaction amount limit is used up,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_157,UPI,LIVE_CHECKOUT,1,GATEWAY_ERROR,transaction_daily_count_exceeded,Customer's daily transaction count is used up,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_158,UPI,RECURRING,1,GATEWAY_ERROR,transaction_daily_count_exceeded,Customer's daily transaction count is used up,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_159,CARD,LIVE_CHECKOUT,1,GATEWAY_ERROR,debit_instrument_blocked,The customer's card or account is blocked,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_160,CARD,RECURRING,1,GATEWAY_ERROR,debit_instrument_blocked,The customer's card or account is blocked,HARD_DECLINE,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_161,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,payment_risk_check_failed,Payment failed the risk check,RISK,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_162,CARD,RECURRING,1,BAD_REQUEST_ERROR,payment_risk_check_failed,Payment failed the risk check,RISK,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_163,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,compliance_violation,Payment does not meet compliance requirements,RISK,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_164,CARD,RECURRING,1,BAD_REQUEST_ERROR,compliance_violation,Payment does not meet compliance requirements,RISK,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_165,CARD,LIVE_CHECKOUT,1,GATEWAY_ERROR,credit_limit_exceeded,The amount exceeds the customer's available credit limit,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_166,CARD,RECURRING,1,GATEWAY_ERROR,credit_limit_exceeded,The amount exceeds the customer's available credit limit,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://razorpay.com/docs/errors/payments/list
+ho_167,CARD,LIVE_CHECKOUT,1,GATEWAY_ERROR,credit_limit_expired,The customer's credit limit has expired and must be renewed,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_168,CARD,RECURRING,1,GATEWAY_ERROR,credit_limit_expired,The customer's credit limit has expired and must be renewed,CUSTOMER_ACTION,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_169,NETBANKING,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,user_not_registered_for_netbanking,Customer is not registered for netbanking with their bank,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_170,UPI,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,invalid_vpa,The UPI ID entered is not correct,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://razorpay.com/docs/errors/payments/list
+ho_171,UPI,RECURRING,1,BAD_REQUEST_ERROR,invalid_vpa,The UPI ID entered is not correct,HARD_DECLINE,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_172,UPI,RECURRING,1,BAD_REQUEST_ERROR,upi_autopay_not_supported_on_psp,The customer's UPI app does not support AutoPay,HARD_DECLINE,STOP,,False,https://razorpay.com/docs/errors/payments/list
+ho_173,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,payment_failed,Payment failed,UNKNOWN,HUMAN_REVIEW,,False,https://razorpay.com/docs/errors/payments/list
+ho_174,CARD,RECURRING,1,BAD_REQUEST_ERROR,payment_failed,Payment failed,UNKNOWN,HUMAN_REVIEW,,False,https://razorpay.com/docs/errors/payments/list
+ho_175,CARD,LIVE_CHECKOUT,1,GATEWAY_ERROR,card_declined,The card was declined,UNKNOWN,HUMAN_REVIEW,,False,https://razorpay.com/docs/errors/payments/list
+ho_176,CARD,RECURRING,1,GATEWAY_ERROR,card_declined,The card was declined,UNKNOWN,HUMAN_REVIEW,,False,https://razorpay.com/docs/errors/payments/list
+ho_177,UPI,LIVE_CHECKOUT,1,GATEWAY_ERROR,payment_declined,The payment was declined,UNKNOWN,HUMAN_REVIEW,,False,https://razorpay.com/docs/errors/payments/list
+ho_178,UPI,RECURRING,1,GATEWAY_ERROR,payment_declined,The payment was declined,UNKNOWN,HUMAN_REVIEW,,False,https://razorpay.com/docs/errors/payments/list
+ho_179,CARD,RECURRING,1,CARD_BLOCKED,,Bank has blocked the customer's card,HARD_DECLINE,STOP,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_180,CARD,LIVE_CHECKOUT,1,ONLINE_TRANSACTIONS_DISABLED,,Card cannot be used for online payments,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_181,CARD,RECURRING,1,ONLINE_TRANSACTIONS_DISABLED,,Card cannot be used for online payments,CUSTOMER_ACTION,STOP,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_182,CARD,LIVE_CHECKOUT,1,WITHDRAWAL_LIMIT_EXCEEDED,,Customer's bank declined; withdrawal limit was exceeded,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_183,CARD,RECURRING,1,WITHDRAWAL_LIMIT_EXCEEDED,,Customer's bank declined; withdrawal limit was exceeded,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_184,CARD,LIVE_CHECKOUT,1,ACQUIRER_UNAVAILABLE,,Temporary technical issue at the acquirer,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_185,CARD,RECURRING,1,ACQUIRER_UNAVAILABLE,,Temporary technical issue at the acquirer,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_186,CARD,LIVE_CHECKOUT,1,PG_TECHNICAL_FAILURE,,Temporary technical issue at the payment gateway,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_187,CARD,RECURRING,1,PG_TECHNICAL_FAILURE,,Temporary technical issue at the payment gateway,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_188,CARD,LIVE_CHECKOUT,1,SERVER_UNAVAILABLE,,Technical issue at the customer's bank; its server is unavailable,ISSUER_TEMPORARY,PROMPT_CUSTOMER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_189,CARD,RECURRING,1,SERVER_UNAVAILABLE,,Technical issue at the customer's bank; its server is unavailable,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_190,CARD,LIVE_CHECKOUT,1,CARD_DEACTIVATED,,Customer's card has been deactivated,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_191,CARD,RECURRING,1,CARD_DEACTIVATED,,Customer's card has been deactivated,HARD_DECLINE,STOP,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_192,UPI,LIVE_CHECKOUT,1,INTERNAL_SECURITY_BLOCK,,Gateway blocked the payment on security grounds,RISK,STOP,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_193,UPI,RECURRING,1,INTERNAL_SECURITY_BLOCK,,Gateway blocked the payment on security grounds,RISK,STOP,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_194,CARD,LIVE_CHECKOUT,1,TXN_ALREADY_PROCESSED,,A transaction with these details was already processed,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_195,CARD,RECURRING,1,TXN_ALREADY_PROCESSED,,A transaction with these details was already processed,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_196,UPI,LIVE_CHECKOUT,1,NPCI_SERVER_ERROR,,NPCI reported a technical issue,GATEWAY_TEMPORARY,RETRY_ALT_ACQUIRER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_197,UPI,RECURRING,1,NPCI_SERVER_ERROR,,NPCI reported a technical issue,GATEWAY_TEMPORARY,RETRY_SCHEDULED,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_198,CARD,LIVE_CHECKOUT,1,AUTH_TIMEOUT,,Customer did not finish authentication in time,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_199,UPI,LIVE_CHECKOUT,1,GENERIC_ERROR,,Payment failed,UNKNOWN,HUMAN_REVIEW,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_200,UPI,RECURRING,1,GENERIC_ERROR,,Payment failed,UNKNOWN,HUMAN_REVIEW,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_201,CARD,LIVE_CHECKOUT,1,TRANSACTION_DECLINED,,The bank declined the transaction,UNKNOWN,HUMAN_REVIEW,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_202,CARD,RECURRING,1,TRANSACTION_DECLINED,,The bank declined the transaction,UNKNOWN,HUMAN_REVIEW,,False,https://developer.phonepe.com/payment-gateway/error-codes
+ho_203,PAYPAL,LIVE_CHECKOUT,1,PAYER_ACCOUNT_LOCKED_OR_CLOSED,,The payer account cannot be used for this transaction,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_204,PAYPAL,RECURRING,1,PAYER_ACCOUNT_LOCKED_OR_CLOSED,,The payer account cannot be used for this transaction,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_205,PAYPAL,LIVE_CHECKOUT,1,PAYEE_BLOCKED_TRANSACTION,,Fraud settings for the payee declined this transaction as a potential risk,RISK,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_206,PAYPAL,RECURRING,1,PAYEE_BLOCKED_TRANSACTION,,Fraud settings for the payee declined this transaction as a potential risk,RISK,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_207,PAYPAL,LIVE_CHECKOUT,1,REFERENCED_CARD_EXPIRED,,The card underlying the saved token has expired,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_208,PAYPAL,RECURRING,1,REFERENCED_CARD_EXPIRED,,The card underlying the saved token has expired,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_209,PAYPAL,LIVE_CHECKOUT,1,PAYMENT_DENIED,,PayPal has declined to process this transaction,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_210,PAYPAL,RECURRING,1,PAYMENT_DENIED,,PayPal has declined to process this transaction,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_211,PAYPAL,LIVE_CHECKOUT,1,CONTINGENCY_NOT_SUCCESSFUL,,3D Secure payer authentication was not successful,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_212,PAYPAL,RECURRING,1,CONTINGENCY_NOT_SUCCESSFUL,,3D Secure payer authentication was not successful,CUSTOMER_ACTION,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_213,PAYPAL,RECURRING,1,AGREEMENT_ALREADY_CANCELLED,,The requested billing agreement is already cancelled,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_214,PAYPAL,RECURRING,1,BILLING_AGREEMENT_NOT_FOUND,,The requested billing agreement token was not found,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_215,PAYPAL,LIVE_CHECKOUT,1,ORDER_EXPIRED,,The order has expired,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_216,PAYPAL,RECURRING,1,ORDER_EXPIRED,,The order has expired,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_217,PAYPAL,RECURRING,1,TOKEN_EXPIRED,,The token has expired and cannot be used,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_218,PAYPAL,LIVE_CHECKOUT,1,DOMESTIC_TRANSACTION_REQUIRED,,Payer and payee must be in the same country for this transaction,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_219,PAYPAL,RECURRING,1,DOMESTIC_TRANSACTION_REQUIRED,,Payer and payee must be in the same country for this transaction,HARD_DECLINE,STOP,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_220,PAYPAL,LIVE_CHECKOUT,1,CARD_BRAND_NOT_SUPPORTED,,This card brand is not supported; use another card,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_221,PAYPAL,LIVE_CHECKOUT,1,TRANSACTION_RECEIVING_LIMIT_EXCEEDED,,The transaction exceeds the receiver's receiving limit,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_222,PAYPAL,RECURRING,1,TRANSACTION_RECEIVING_LIMIT_EXCEEDED,,The transaction exceeds the receiver's receiving limit,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_223,PAYPAL,LIVE_CHECKOUT,1,AUTH_CAPTURE_NOT_ENABLED,,Authorization and capture is not enabled for the merchant,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_224,PAYPAL,RECURRING,1,AUTH_CAPTURE_NOT_ENABLED,,Authorization and capture is not enabled for the merchant,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_225,PAYPAL,LIVE_CHECKOUT,1,PAYMENT_ORIGIN_NOT_ENABLED,,The merchant is not enabled for this payment origin,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_226,PAYPAL,RECURRING,1,PAYMENT_ORIGIN_NOT_ENABLED,,The merchant is not enabled for this payment origin,UNKNOWN,HUMAN_REVIEW,,False,https://developer.paypal.com/api/orders/v2/error-messages
+ho_227,CARD,LIVE_CHECKOUT,1,01,,Refer to card issuer,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_228,CARD,RECURRING,1,01,,Refer to card issuer,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_229,CARD,RECURRING,1,06,,Error,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_230,CARD,LIVE_CHECKOUT,1,12,,Invalid transaction,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_231,CARD,RECURRING,1,12,,Invalid transaction,UNKNOWN,HUMAN_REVIEW,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_232,CARD,RECURRING,1,04,,Pick up card (no fraud),HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_233,CARD,LIVE_CHECKOUT,1,07,,"Pick up card, special condition (fraud account)",RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_234,CARD,RECURRING,1,07,,"Pick up card, special condition (fraud account)",RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_235,CARD,LIVE_CHECKOUT,1,15,,No such issuer,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_236,CARD,RECURRING,1,15,,No such issuer,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_237,CARD,RECURRING,1,19,,Re-enter transaction,ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_238,CARD,LIVE_CHECKOUT,1,39,,No credit account,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_239,CARD,RECURRING,1,39,,No credit account,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_240,CARD,LIVE_CHECKOUT,1,46,,Closed account,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_241,CARD,RECURRING,1,46,,Closed account,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_242,CARD,LIVE_CHECKOUT,1,57,,Transaction not permitted to cardholder,HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_243,CARD,RECURRING,1,57,,Transaction not permitted to cardholder,HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_244,CARD,LIVE_CHECKOUT,1,62,,Restricted card (card invalid in this region or country),HARD_DECLINE,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_245,CARD,RECURRING,1,62,,Restricted card (card invalid in this region or country),HARD_DECLINE,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_246,CARD,LIVE_CHECKOUT,1,64,,Transaction does not fulfill AML requirement,RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_247,CARD,RECURRING,1,64,,Transaction does not fulfill AML requirement,RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_248,CARD,LIVE_CHECKOUT,1,65,,Exceeds withdrawal frequency limit,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_249,CARD,RECURRING,1,65,,Exceeds withdrawal frequency limit,CUSTOMER_ACTION,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_250,CARD,LIVE_CHECKOUT,1,75,,Allowable number of PIN entry tries exceeded,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_251,CARD,RECURRING,1,75,,Allowable number of PIN entry tries exceeded,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_252,CARD,LIVE_CHECKOUT,1,78,,"Blocked, first used: new cardholder, card not properly unblocked",CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_253,CARD,RECURRING,1,78,,"Blocked, first used: new cardholder, card not properly unblocked",CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_254,CARD,LIVE_CHECKOUT,1,82,,"Negative CAM, dCVV, iCVV, or CVV results",CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_255,CARD,RECURRING,1,82,,"Negative CAM, dCVV, iCVV, or CVV results",CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_256,CARD,LIVE_CHECKOUT,1,93,,"Transaction cannot be completed, violation of law",RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_257,CARD,RECURRING,1,93,,"Transaction cannot be completed, violation of law",RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_258,CARD,LIVE_CHECKOUT,1,94,,Request is identified as a duplicate,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_259,CARD,RECURRING,1,94,,Request is identified as a duplicate,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_260,CARD,LIVE_CHECKOUT,1,1A,,Additional customer authentication required,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_261,CARD,RECURRING,1,1A,,Additional customer authentication required,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_262,CARD,LIVE_CHECKOUT,1,N7,,Decline for CVV2 failure,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_263,CARD,RECURRING,1,N7,,Decline for CVV2 failure,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_264,CARD,LIVE_CHECKOUT,1,9G,,Blocked by cardholder / contact cardholder,CUSTOMER_ACTION,PROMPT_CUSTOMER,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_265,CARD,RECURRING,1,9G,,Blocked by cardholder / contact cardholder,CUSTOMER_ACTION,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_266,CARD,RECURRING,1,R0,,Stop this payment,HARD_DECLINE,STOP,,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_267,CARD,RECURRING,1,R1,,Stop all future payments,HARD_DECLINE,STOP,,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_268,CARD,RECURRING,1,R3,,Stop all merchants,HARD_DECLINE,STOP,,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_269,CARD,RECURRING,1,N5,,Ineligible for resubmission,HARD_DECLINE,STOP,,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_270,CARD,RECURRING,1,79,MAC 03,"Lifecycle decline: account credentials not found, do not retry",HARD_DECLINE,STOP,,True,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_271,CARD,RECURRING,1,79,MAC 02,"Lifecycle decline: invalid credentials, can retry later",ISSUER_TEMPORARY,RETRY_SCHEDULED,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_272,CARD,LIVE_CHECKOUT,1,83,MAC 03,"Fraud/security decline, do not try again",RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_273,CARD,RECURRING,1,83,MAC 03,"Fraud/security decline, do not try again",RISK,STOP,,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_274,CARD,RECURRING,1,83,MAC 02,"Fraud/security decline, issuer advises: retry the transaction later",ISSUER_TEMPORARY,RETRY_SCHEDULED,HUMAN_REVIEW,False,https://docs.stripe.com/declines/network-codes (Visa and Mastercard tables)
+ho_275,UPI,LIVE_CHECKOUT,1,PENDING,,Still processing; check the status again after about 15 minutes,UNKNOWN,HUMAN_REVIEW,STOP,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_276,UPI,RECURRING,1,PENDING,,Still processing; check the status again after about 15 minutes,UNKNOWN,HUMAN_REVIEW,STOP,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_277,CARD,LIVE_CHECKOUT,1,TXN_STATUS_AWAITED,,Still processing; final status not received yet,UNKNOWN,HUMAN_REVIEW,STOP,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_278,CARD,RECURRING,1,TXN_STATUS_AWAITED,,Still processing; final status not received yet,UNKNOWN,HUMAN_REVIEW,STOP,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_279,UPI,LIVE_CHECKOUT,1,GATEWAY_ERROR,payment_pending,Payment is pending; wait for completion,UNKNOWN,HUMAN_REVIEW,STOP,True,https://razorpay.com/docs/errors/payments/list
+ho_280,UPI,RECURRING,1,GATEWAY_ERROR,payment_pending,Payment is pending; wait for completion,UNKNOWN,HUMAN_REVIEW,STOP,True,https://razorpay.com/docs/errors/payments/list
+ho_281,UPI,LIVE_CHECKOUT,1,GATEWAY_ERROR,deemed_transaction,Transaction is in a deemed state at the bank,UNKNOWN,HUMAN_REVIEW,STOP,True,https://razorpay.com/docs/errors/payments/list
+ho_282,UPI,RECURRING,1,GATEWAY_ERROR,deemed_transaction,Transaction is in a deemed state at the bank,UNKNOWN,HUMAN_REVIEW,STOP,True,https://razorpay.com/docs/errors/payments/list
+ho_283,CARD,LIVE_CHECKOUT,1,PREVIOUS_ORDER_IN_PROGRESS,,A payment with the same order ID is already underway,UNKNOWN,HUMAN_REVIEW,STOP,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_284,CARD,RECURRING,1,PREVIOUS_ORDER_IN_PROGRESS,,A payment with the same order ID is already underway,UNKNOWN,HUMAN_REVIEW,STOP,True,https://developer.phonepe.com/payment-gateway/error-codes
+ho_285,CARD,LIVE_CHECKOUT,1,BAD_REQUEST_ERROR,order_already_paid,Payment failed because the order is already paid,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://razorpay.com/docs/errors/payments/list
+ho_286,CARD,RECURRING,1,BAD_REQUEST_ERROR,order_already_paid,Payment failed because the order is already paid,HARD_DECLINE,STOP,HUMAN_REVIEW,True,https://razorpay.com/docs/errors/payments/list
