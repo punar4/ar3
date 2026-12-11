@@ -81,3 +81,15 @@ AR3 v2, rebuilt from scratch for the Nebius × NVIDIA Global AI Hackathon.
 - Ran the 150-case set twice each on: Nemotron on Nebius, DeepSeek V4.1 Flash + GLM-5.3-Flash on Isoquant, and the same two models on Nebius. Same models: 149-150 of 150 decisions identical across providers, 0 unsafe everywhere, Isoquant about 3x faster and about 3.5-4x cheaper
 - README: same-model results at the top; removed the outreach paragraph; the PayPal set is no longer called held-out
 - Prompt, rules, safety checks and decision code unchanged. Tests: 74, all pass
+
+## 2026-12-11 to 2026-12-12 (branch `isoquant`)
+
+- make_heldout.py and data/heldout_cases.json: 286 held-out cases from 157 real public error codes (Stripe, Visa and Mastercard network codes, Braintree, NPCI UPI, Razorpay, PhonePe, PayPal Orders), none in the 150-case set, the PayPal set or the rule table; labels written before any model run
+- evaluate.py: `--cases FILE` runs any labelled set; cases can accept a second safe action (`also_ok`) or mark any retry as unsafe (`never_retry`); the results table names the model actually used
+- paypal_eval.py: `--label NAME` saves results without overwriting; paypal_collect.py collects real PayPal sandbox error responses
+- Held-out set, same models on both providers, two runs each: Nebius 84.6% and 84.3% correct, 6 and 9 unsafe; Isoquant 83.2% and 83.2%, 5 and 4 unsafe. Every unsafe action was a retry on a duplicate or a payment still pending, almost all from the tie-breaker
+- About 9% of decisions changed between identical runs on either provider; Nebius and Isoquant differed by about as much (25-33 of 286)
+- One Nebius run was stopped after repeated request timeouts and rerun the next night
+- README: held-out section near the top; limitations, next steps, commands and repo layout updated
+- Prompt, rules, safety checks and decision code unchanged. Tests: 74, all pass
+

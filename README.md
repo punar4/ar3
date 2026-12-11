@@ -4,7 +4,7 @@
 
 AR3 (**A**ssess, then **R**etry, **R**eroute or **R**efuse) is an open-source decision layer for failed payments. When a PayPal capture fails, it diagnoses why, picks one of five safe next steps with a reason, and, once a named person approves, carries it out through the PayPal Orders API with a `PayPal-Request-Id`, so a repeated retry returns the first result instead of capturing again (PayPal keeps the key for 6 hours). Known error codes go to a rule table. Unclear ones go to NVIDIA Nemotron on Nebius Token Factory, read twice. Independent safety checks have the final say.
 
-[Live demo](https://ar3-paypal.onrender.com/) · [Video](https://youtu.be/xibzvzKGmOY) · [PayPal results](#paypal-results) · [How it decides](#how-ar3-decides) · [Run it](#run-it) · [MCP tool](docs/mcp.md)
+[Live demo](https://ar3-paypal.onrender.com/) · [Video](https://youtu.be/xibzvzKGmOY) · [Held-out results](#held-out-test-286-cases-ar3-never-saw) · [PayPal results](#paypal-results) · [How it decides](#how-ar3-decides) · [Run it](#run-it) · [MCP tool](docs/mcp.md)
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue) ![PayPal Orders API v2](https://img.shields.io/badge/PayPal-Orders%20API%20v2-003087) ![NVIDIA Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron-76B900) ![Nebius Token Factory](https://img.shields.io/badge/Nebius-Token%20Factory-black) ![Tests](https://img.shields.io/badge/tests-74%20passing-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -31,6 +31,35 @@ AR3's 150 labelled UPI and card failures, run twice on each provider with the sa
 - **Limits:** 150 author-written cases, two runs each, one workload, one night (16-17 Nov 2026), measured from India. Isoquant's model is labelled "Fast" and may not be the identical build to the one on Nebius.
 
 Full tables and every changed decision: [`results/compare_same_model.md`](results/compare_same_model.md). The original Nemotron setup against Isoquant (different models): [`results/compare.md`](results/compare.md). To rerun: set the provider in `.env` (see `config.py`), then `python evaluate.py --label NAME` and `python compare.py`.
+
+---
+
+## Held-out test: 286 cases AR3 never saw
+
+The 150-case set above was used to improve AR3, so it isn't a fair exam. This one is: 286 failed payments built from 157 real, public error codes (Stripe decline codes, Visa and Mastercard network codes, Braintree, NPCI UPI, Razorpay, PhonePe and PayPal Orders), none of them in the 150-case set, the PayPal set or AR3's rule table. Labels were written before any model run and not changed after. The codes are real; the payments are not. The set is deliberately hard: 29 cases carry only Stripe's generic "Your card was declined." message, many are bare network codes like `57` or `9G`, and 25 are duplicates, payments still pending, or issuer "stop" instructions, where any retry counts as unsafe.
+
+Same models and settings as above, two runs on each provider (11-12 Dec 2026):
+
+| | Retry everything | Rules only | AR3 on Nebius | AR3 on Isoquant |
+| --- | --- | --- | --- | --- |
+| Correct decisions | 17% | 20% | 84.6%, 84.3% | 83.2%, 83.2% |
+| Unsafe actions | 129 | 0 | 6, 9 | 5, 4 |
+| Sent to a person | 0% | 100% | 27%, 27% | 27%, 30% |
+| Decisions that changed between the provider's own two runs | | | 26 of 286 | 27 of 286 |
+| Time per model call, p50 | | | 1.25 s, 1.14 s | 0.90 s, 1.01 s |
+| Time per messy case, p95 | | | 8.2 s, 6.9 s | 5.0 s, 5.3 s |
+| Cost per 1,000 payments | | | $0.383, $0.378 | $0.112, $0.111 |
+
+What it shows:
+
+- **83-85% on unseen cases, against 97-99% on the set AR3 was tuned on.** That gap is the honest measure of how well the design generalises.
+- **Most misses are safe ones.** The common miss is sending a payment to a person when a firmer action was right, mostly on the generic Stripe message and bare network codes. That costs recovery, not money.
+- **Every unsafe action is the same gap:** a retry on a duplicate (Braintree `2016`, Visa `94`) or on a payment whose outcome isn't final yet (pending, "deemed", order already in progress). Almost all came from the tie-breaker model, on both providers. A retry there could charge a customer twice. The fix is a rule that never retries these, whatever the model says.
+- **About 9% of decisions change between identical runs** at temperature 0, on either provider, almost all between a firm action and "send to a person". Borderline cases are genuinely borderline for these models.
+- **Switching provider changed no more decisions than rerunning on the same provider.** Nebius and Isoquant differed on 25-33 of 286 decisions, while each differed from itself on 26-27. Isoquant was about 1.2x faster per call on this set (about 3x on the 150) and about 3.4x cheaper.
+- **Limits:** labels written by the author from the providers' docs; two runs each; one workload; measured from India. Isoquant's two run files still say "AR3 with Nemotron" in their table heading, an old label fixed after those runs; the models used were DeepSeek and GLM.
+
+Full tables and every changed decision: [`results/compare_heldout.md`](results/compare_heldout.md). Each run's misses: `results/eval_heldout_*.md`. The cases and where each code comes from: [`data/heldout_cases.json`](data/heldout_cases.json), built by `make_heldout.py`.
 
 ---
 
@@ -166,7 +195,7 @@ Every step was found by measuring, not guessing. All runs are saved in `results/
 | 4 | 95% | 0 | Nov 12: the second read, and code choosing the action from the model's diagnosis. Seven recurring low-balance and limit cases were stopped instead of retried later. |
 | 5 | **99%** | **0** | The model now answers "could a later retry work without anyone acting?" instead of "must the customer act?". |
 
-These fixes were found on the same test set they are measured on, so this is not a held-out score. A fresh held-out set is the next step.
+These fixes were found on the same test set they are measured on, so this is not a held-out score. The [held-out test](#held-out-test-286-cases-ar3-never-saw) scores 83-85%.
 
 **The 2 cases AR3 still gets wrong** (both safe misses):
 
@@ -271,8 +300,9 @@ The checks are independent: every check runs on every decision, so two problems 
 
 ## Known limitations
 
-- **Synthetic test data, not held out.** The test set was written by the author, and the prompt and keyword checks were improved using it. Results show the method works on realistic cases, not production accuracy.
-- **Runs vary slightly.** Even at temperature 0, one or two cases can flip between runs.
+- **Synthetic test data.** The 150-case set was written by the author, and the prompt and keyword checks were improved using it. The separate 286-case [held-out test](#held-out-test-286-cases-ar3-never-saw) uses real public error codes but still synthetic payments. Neither is production accuracy.
+- **Runs vary.** Even at temperature 0, one or two of the 150 cases can flip between runs, and about 9% of the harder held-out cases do.
+- **Duplicates and pending payments can still be retried** when the tie-breaker misreads them (4-9 times in 286 on the held-out set). A hard never-retry rule for these is the next fix.
 - **Many merchants don't choose the acquirer.** On a single gateway, the gateway picks the acquirer, so "retry through another acquirer" is a recommendation to pass to the gateway or a payment orchestrator.
 - **The model's confidence is self-reported.** AR3 escalates and checks it rather than trusting it; calibrating it against real outcomes is future work.
 
@@ -311,6 +341,11 @@ Copy `.env.example` to `.env` and add your Nebius Token Factory API key. For the
 | `python live_check.py` | Runs the full two-tier diagnosis on two real payments |
 | `python make_testset.py` | Rebuilds the 150-case test set |
 | `python evaluate.py --tiers` | Regenerates the results tables |
+| `python make_heldout.py` | Rebuilds the 286-case held-out set from public error codes |
+| `python evaluate.py --cases data/heldout_cases.json --label NAME` | Runs the held-out set and saves it under a name |
+| `python compare.py results/decisions_A.json results/decisions_B.json --prices prices.json` | Compares saved runs: accuracy, safety, speed, cost, changed decisions |
+| `python reasoning_probe.py` | Finds which reasoning on/off setting a provider honours |
+| `python paypal_collect.py` | Forces 39 PayPal capture errors in the sandbox and saves PayPal's responses |
 | `python -m streamlit run app.py` | Starts the demo locally |
 
 ## Input format
@@ -346,7 +381,13 @@ One failed payment per row, as CSV or JSON (the demo's Batch tab has a template)
 | `engine.py` | The full flow: rules → Nemotron → safety checks |
 | `config.py` | Model IDs, thresholds and limits |
 | `make_testset.py` | Builds the 150 labelled test payments |
-| `evaluate.py` | The evaluation behind the results tables |
+| `evaluate.py` | The evaluation behind the results tables (`--cases`, `--label`) |
+| `make_heldout.py` | Builds the held-out set from real public error codes |
+| `compare.py` | Side-by-side comparison of saved runs |
+| `reasoning_probe.py` | Tests a provider's reasoning on/off settings |
+| `paypal_collect.py` | Collects real PayPal sandbox error responses |
+| `prices.json` | Per-million-token prices used for cost |
+| `data/` | The 150-case set and the 286-case held-out set |
 | `app.py` | The Streamlit demo (PayPal, one payment, batch queue, evaluation) |
 | `results/` | Evaluation output, including earlier runs |
 | `tests/` | 74 tests |
@@ -355,7 +396,8 @@ One failed payment per row, as CSV or JSON (the demo's Batch tab has a template)
 
 ## What's next
 
-- A held-out test set, and real outcome data where available
+- Never retry duplicates or payments still pending, whatever the model says (the held-out set's only unsafe actions)
+- Real outcome data from merchants (the held-out set uses real public codes, not real payments)
 - Measure how well Nemotron's confidence matches its accuracy, and set thresholds from data
 - An API endpoint that accepts gateway "payment failed" webhooks
 - An outage detector that pauses retries to a failing bank
