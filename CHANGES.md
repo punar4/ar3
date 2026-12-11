@@ -90,6 +90,6 @@ AR3 v2, rebuilt from scratch for the Nebius × NVIDIA Global AI Hackathon.
 - Held-out set, same models on both providers, two runs each: Nebius 84.6% and 84.3% correct, 6 and 9 unsafe; Isoquant 83.2% and 83.2%, 5 and 4 unsafe. Every unsafe action was a retry on a duplicate or a payment still pending, almost all from the tie-breaker
 - About 9% of decisions changed between identical runs on either provider; Nebius and Isoquant differed by about as much (25-33 of 286)
 - One Nebius run was stopped after repeated request timeouts and rerun the next night
-- README: held-out section near the top; limitations, next steps, commands and repo layout updated; added a plain-language summary, an at-a-glance table, a 60-second tour, a security and privacy table, and credits and disclosures
+- README: held-out section near the top; limitations, next steps, commands and repo layout updated
 - Prompt, rules, safety checks and decision code unchanged. Tests: 74, all pass
 
