@@ -8,6 +8,28 @@ AR3 (**A**ssess, then **R**etry, **R**eroute or **R**efuse) is an open-source de
 
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue) ![PayPal Orders API v2](https://img.shields.io/badge/PayPal-Orders%20API%20v2-003087) ![NVIDIA Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron-76B900) ![Nebius Token Factory](https://img.shields.io/badge/Nebius-Token%20Factory-black) ![Tests](https://img.shields.io/badge/tests-74%20passing-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
+> **In simple words:** when an online payment fails, someone has to decide whether to try again, ask the customer to pay another way, or stop. Guess wrong and you either lose a sale or charge someone twice. AR3 makes that call with a reason for each payment, sends the unclear ones to a person, and never moves money without a person's approval.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **99%** correct on 150 labelled failures | vs 33% for retrying everything, with **0 unsafe** retries vs 50 |
+| **83-85%** correct on 286 held-out cases | built from real public error codes AR3 never saw ([details](#held-out-test-286-cases-ar3-never-saw)) |
+| **0 unsafe** on 31 PayPal failures no rule covers | 94-97% correct after two design fixes; 77-81% on the first run |
+| **Same decisions on two clouds** | Nebius vs Isoquant changed no more decisions than rerunning one of them; Isoquant about 3.4x cheaper |
+| **74 tests**, no API keys needed | the model and PayPal are faked in tests |
+
+## Try it in 60 seconds
+
+1. **Open the [live demo](https://ar3-paypal.onrender.com/)** (free hosting: the first load after a quiet spell can take about 30 seconds), or watch the [video](https://youtu.be/xibzvzKGmOY).
+2. **Run the tests with no keys:**
+   ```bash
+   git clone -b isoquant https://github.com/punar4/ar3.git && cd ar3
+   python -m pip install -r requirements.txt && python -m pytest -q
+   ```
+3. **Read the evidence:** [held-out results](#held-out-test-286-cases-ar3-never-saw), [the two-provider comparison](#same-models-two-providers-nebius-vs-isoquant) and [PayPal results](#paypal-results), with every run saved in `results/`.
+
 ---
 
 ## Same models, two providers (Nebius vs Isoquant)
@@ -315,6 +337,21 @@ Parts of this problem are already handled well: Stripe returns decline and advic
 - **Safety-first and explainable.** A reason on every decision, independent checks, human review when unsure.
 - **Open-source and small.** Readable in an afternoon, easy to adapt.
 
+## Security and privacy
+
+| Guardrail | How |
+| --- | --- |
+| Sandbox only | The PayPal client is fixed to `api-m.sandbox.paypal.com`; no live endpoint exists in the code |
+| A person approves every action | `actions.execute()` refuses to run without a named approver; "stop" and "send to a person" make no PayPal call at all |
+| No double capture | A capture retry is refused without a `PayPal-Request-Id`, so repeating it returns the first result instead of charging again |
+| Retry cap | No retries from attempt 3 onwards, whatever the model says |
+| The model can't pick the action | It returns a diagnosis; code turns that into the action, then 10 independent safety checks can overrule it |
+| Credit protection on the public demo | At most 100 model calls a day across all visitors, and 50 rows per batch upload |
+| Output escaping | Error codes and model text are HTML-escaped before display |
+| Secrets | Read from `.env` (git-ignored) or the host's secret settings, never committed |
+
+Known gaps: approval is a typed name, not real authentication; the daily cap resets when the app restarts; there is no per-visitor rate limit yet.
+
 ## Run it
 
 Requires Python 3.12 or later.
@@ -404,8 +441,18 @@ One failed payment per row, as CSV or JSON (the demo's Batch tab has a template)
 
 ## Built with
 
-PayPal Orders API v2 (sandbox) · NVIDIA Nemotron on Nebius Token Factory · Python · Pydantic · Streamlit · AG Grid (streamlit-aggrid) · MCP (Python SDK) · Render · httpx · pytest
+PayPal Orders API v2 (sandbox) · NVIDIA Nemotron on Nebius Token Factory · DeepSeek V4.1 Flash and GLM-5.3-Flash on Nebius and Isoquant (comparison runs) · Python · Pydantic · Streamlit · AG Grid (streamlit-aggrid) · MCP (Python SDK) · Render · httpx · pytest
+
+## Credits and disclosures
+
+Error codes in the held-out set come from public documentation by Stripe, Braintree, NPCI (via PSP docs), Razorpay, PhonePe and PayPal; each case records its source. AR3 is not affiliated with any of them, or with Nebius or Isoquant.
+
+AI coding assistants helped write parts of this code. Every design decision, label and result was reviewed by me, and I can explain any part of it.
 
 ## License
 
 MIT
+
+---
+
+Built by **Punarnava** · AR3: Assess, then Retry, Reroute or Refuse
