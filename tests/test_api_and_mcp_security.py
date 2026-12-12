@@ -73,3 +73,20 @@ def test_mcp_counts_attempts_itself():
         decide_failed_payment("INTERNAL_SERVER_ERROR", payment_id="ORDERX", attempt_number=n)
     d = decide_failed_payment("INTERNAL_SERVER_ERROR", payment_id="ORDERX", attempt_number=1)
     assert d["action"] == "STOP" and d["attempt_number"] == 3
+
+
+def test_demo_needs_no_key_is_isolated_and_rate_limited(monkeypatch):
+    monkeypatch.setattr(api, "_demo_ip", limits.SlidingWindow(2, 3600))
+    c = TestClient(api.app)
+    assert c.get("/v1/demo/presets").json()
+    r1 = c.post("/v1/demo/decide", json=BODY)
+    r2 = c.post("/v1/demo/decide", json=BODY)
+    assert r1.status_code == r2.status_code == 200
+    assert r1.json()["attempt_number"] == r2.json()["attempt_number"] == 1   # visitors don't share counts
+    assert c.post("/v1/demo/decide", json=BODY).status_code == 429
+
+
+def test_demo_presets_are_valid_payments():
+    from schemas import FailedPayment
+    for p in api.DEMO_PRESETS:
+        FailedPayment(payment_id="demo", **{k: v for k, v in p.items() if k != "name"})
