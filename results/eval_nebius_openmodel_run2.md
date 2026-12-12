@@ -1,4 +1,4 @@
-Provider: nebius | fast: deepseek-ai/DeepSeek-V4.1-Flash-1017 | ultra: zai-org/GLM-5.3-Flash | 2026-11-16T22:08:53+00:00
+Provider: nebius | fast: open-model-F | ultra: open-model-T | 2026-11-16T22:08:53+00:00
 
 ## Results (150 cases: 30 known codes, 120 messy)
 

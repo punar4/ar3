@@ -9,9 +9,11 @@ def pay(channel="RECURRING", attempt=1, amount=49900):
                          channel=channel, error_code="X", attempt_number=attempt)
 
 
-def dec(category, action, confidence=0.9, wait=None, source=Source.LLM_FAST):
+def dec(category, action, confidence=0.9, wait=None, source=Source.LLM_FAST, reads=2):
+    """A model decision. reads=2 means two independent reads agreed (the normal path)."""
     return Decision(payment_id="p1", category=category, action=action, reason="model said so",
-                    confidence=confidence, source=source, wait_minutes=wait)
+                    confidence=confidence, source=source, wait_minutes=wait,
+                    agreeing_reads=None if source == Source.RULE else reads)
 
 
 def test_low_confidence_goes_to_human_review():
@@ -65,7 +67,8 @@ def test_two_checks_fire_on_one_payment():
 def test_safe_rule_decision_is_untouched():
     safe = dec(C.CUSTOMER_ACTION, Action.RETRY_SCHEDULED, confidence=1.0, wait=4320, source=Source.RULE)
     d = apply_policy(pay(), safe)
-    assert d == safe and d.overrides == []
+    assert d.model_copy(update={"policy_version": None}) == safe and d.overrides == []
+    assert d.policy_version   # every decision says which policy version made it
 
 
 def test_risk_words_stop_a_retry_even_if_model_misdiagnosed():

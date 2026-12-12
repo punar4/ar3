@@ -39,7 +39,7 @@ def test_paypal_glitch_retries_through_paypal_with_request_id():
     d = decide(p, ask=_never_called)
     assert d.action == Action.RETRY_ALT_ACQUIRER
     assert d.next_acquirer == "PAYPAL"
-    assert d.idempotency_key == "ORDER2:attempt-2"
+    assert d.idempotency_key.startswith("ORDER2:attempt-2:")
 
 
 def test_paypal_retry_cap_still_applies():

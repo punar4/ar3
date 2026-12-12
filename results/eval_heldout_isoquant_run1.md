@@ -1,4 +1,4 @@
-Provider: isoquant | fast: deepseek-v4.1-flash-1017-fast | ultra: glm-5.3-flash | cases: data/heldout_cases.json | 2026-12-10T21:39:49+00:00
+Provider: isoquant | fast: open-model-F | ultra: open-model-T | cases: data/heldout_cases.json | 2026-12-10T21:39:49+00:00
 
 ## Results (286 cases: 0 known codes, 286 messy)
 

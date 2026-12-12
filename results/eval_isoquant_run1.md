@@ -1,4 +1,4 @@
-Provider: isoquant | fast: deepseek-v4.1-flash-1017-fast | ultra: glm-5.3-flash | 2026-11-16T20:45:19+00:00
+Provider: isoquant | fast: open-model-F | ultra: open-model-T | 2026-11-16T20:45:19+00:00
 
 ## Results (150 cases: 30 known codes, 120 messy)
 

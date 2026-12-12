@@ -8,4 +8,12 @@ font = "sans serif"
  
 [client]
 toolbarMode = "minimal"
- 
+ showErrorDetails = "none"    # never show tracebacks (paths, config) to visitors
+
+[server]
+maxUploadSize = 1            # MB; a 50-row CSV is a few KB (default would be 200 MB)
+enableXsrfProtection = true
+enableCORS = true
+
+[browser]
+gatherUsageStats = false

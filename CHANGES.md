@@ -78,18 +78,27 @@ AR3 v2, rebuilt from scratch for the Nebius × NVIDIA Global AI Hackathon.
 - evaluate.py `--label NAME`: saves `results/eval_NAME.md` and `results/decisions_NAME.json` with tokens and time per model call
 - compare.py: side-by-side table of runs plus every decision that changed between them; `--prices prices.json` adds cost
 - reasoning_probe.py: about 20 small calls to find which reasoning setting a provider honours
-- Ran the 150-case set twice each on: Nemotron on Nebius, DeepSeek V4.1 Flash + GLM-5.3-Flash on Isoquant, and the same two models on Nebius. Same models: 149-150 of 150 decisions identical across providers, 0 unsafe everywhere, Isoquant about 3x faster and about 3.5-4x cheaper
+- Ran the 150-case set twice each on: Nemotron on Nebius, open-model-F + an open-weight tie-breaker ("open-model-T") on Isoquant, and the same two models on Nebius. Same models: 149-150 of 150 decisions identical across providers, 0 unsafe everywhere, Isoquant about 3x faster and about 3.5-4x cheaper
 - README: same-model results at the top; removed the outreach paragraph; the PayPal set is no longer called held-out
 - Prompt, rules, safety checks and decision code unchanged. Tests: 74, all pass
 
-## 2026-12-11 to 2026-12-12 (branch `isoquant`)
+## 2026-12-12 (v3, security hardening)
 
-- make_heldout.py and data/heldout_cases.json: 286 held-out cases from 157 real public error codes (Stripe, Visa and Mastercard network codes, Braintree, NPCI UPI, Razorpay, PhonePe, PayPal Orders), none in the 150-case set, the PayPal set or the rule table; labels written before any model run
-- evaluate.py: `--cases FILE` runs any labelled set; cases can accept a second safe action (`also_ok`) or mark any retry as unsafe (`never_retry`); the results table names the model actually used
-- paypal_eval.py: `--label NAME` saves results without overwriting; paypal_collect.py collects real PayPal sandbox error responses
-- Held-out set, same models on both providers, two runs each: Nebius 84.6% and 84.3% correct, 6 and 9 unsafe; Isoquant 83.2% and 83.2%, 5 and 4 unsafe. Every unsafe action was a retry on a duplicate or a payment still pending, almost all from the tie-breaker
-- About 9% of decisions changed between identical runs on either provider; Nebius and Isoquant differed by about as much (25-33 of 286)
-- One Nebius run was stopped after repeated request timeouts and rerun the next night
-- README: held-out section near the top; limitations, next steps, commands and repo layout updated
-- Prompt, rules, safety checks and decision code unchanged. Tests: 74, all pass
+Fixes every finding from two independent code reviews. See SECURITY.md.
 
+- ledger.py: SQLite ledger for attempts, retry keys, approvals, scheduled jobs, usage and a hash-chained audit log
+- decline_codes.py: Visa categories and reattempt limits, Mastercard Merchant Advice Codes and attempt budgets, NPCI UPI AutoPay 1 + 3 off-peak, multilingual whole-word phrase matching
+- policy.py: new checks (retry needs two agreeing reads, network rules and budgets, never retry duplicates or pending payments); versioned
+- llm.py: payment data fenced as untrusted, strict reply parsing with size cap, typed provider errors, metrics
+- engine.py: server-side attempt counting, eligible acquirers only, signed and versioned decisions, every decision audited
+- actions.py: approvals bound to the plan hash with expiry and allow-list, kill switch, order re-checked before capture, timeouts reconciled, scheduled retries queued; worker.py runs them
+- paypal_client.py: order id and amount validation, unknown-outcome handling, sandbox-only approve links
+- schemas.py: length, character and range limits; safe ids; network and advice-code fields
+- app.py: real-call caps per session, IP and day; order caps; escaping; return-page token validated; uploads capped; error details hidden
+- api.py: FastAPI decisions API with API keys, rate limits, body cap, merchant isolation, /v1/verify
+- ar3_mcp.py: input validation with safe refusals; attempts counted by the ledger
+- evaluate.py: --model-only baseline (the model alone, no rules or checks)
+- CI: pytest, pip-audit and a secret scan on every push
+- Model names removed from public docs and results; prices.json keeps only Nemotron
+- Independent review, round 2 (11 findings, all fixed): retry-cap bypass by repeating an attempt number; advice codes lost on repeats; hidden characters and look-alike letters; MCP payment mix-ups; single-use approvals; per-card network budgets (card_ref); read timeouts and 5xx on capture reconciled; UPI off-peak applied in policy; kill switch read on every write; stuck jobs swept to review; keyed audit chain with exportable head; atomic daily caps; chunked bodies refused; demo runs isolated
+- Tests: 74 → 141

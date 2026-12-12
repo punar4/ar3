@@ -3,8 +3,8 @@
 | | heldout_nebius_run1 | heldout_nebius_run2 | heldout_isoquant_run1 | heldout_isoquant_run2 |
 | --- | --- | --- | --- | --- |
 | Provider | nebius | nebius | isoquant | isoquant |
-| Fast model | deepseek-ai/DeepSeek-V4.1-Flash-1017 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | deepseek-v4.1-flash-1017-fast | deepseek-v4.1-flash-1017-fast |
-| Ultra model | zai-org/GLM-5.3-Flash | zai-org/GLM-5.3-Flash | glm-5.3-flash | glm-5.3-flash |
+| Fast model | open-model-F | open-model-F | open-model-F | open-model-F |
+| Ultra model | open-model-T | open-model-T | open-model-T | open-model-T |
 | Correct decisions | 84.6% | 84.3% | 83.2% | 83.2% |
 | Unsafe actions | 6 | 9 | 5 | 4 |
 | Sent to a person | 27% | 27% | 27% | 30% |

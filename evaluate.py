@@ -49,6 +49,23 @@ def retry_all(case: dict) -> dict:
     return {"action": action, "category": None, "source": "BASELINE", "seconds": 0.0, "reason": ""}
 
 
+def model_only(case: dict) -> dict:
+    """The fair baseline the review asked for: one model read, the action table, and nothing
+    else (no rule table, no second read, no safety checks)."""
+    p = payment(case)
+    start = time.perf_counter()
+    try:
+        reply = llm.parse_reply(llm.ask_nemotron(config.FAST_MODEL, llm.describe(p), config.FAST_THINKING))
+    except Exception:
+        reply = None
+    if reply is None:
+        return {"action": Action.HUMAN_REVIEW, "category": None, "source": "MODEL_ONLY",
+                "seconds": time.perf_counter() - start, "reason": "no valid reply"}
+    return {"action": llm.action_for(reply.category, p.channel, reply.must_act()),
+            "category": reply.category, "source": "MODEL_ONLY",
+            "seconds": time.perf_counter() - start, "reason": reply.reason}
+
+
 def run_engine(case: dict, use_llm: bool) -> dict:
     calls: list[dict] = []   # one entry per model call for this case: model, reasoning, tokens, seconds
 
@@ -129,6 +146,8 @@ def main() -> None:
     parser.add_argument("--tiers", action="store_true", help="also compare Nemotron tiers (more API calls)")
     parser.add_argument("--cases", default="data/test_cases.json", help="labelled cases file to run")
     parser.add_argument("--label", default="", help="save as results/eval_<label>.md and decisions_<label>.json")
+    parser.add_argument("--model-only", action="store_true",
+                        help="also run the fair baseline: the model alone, no rules or safety checks")
     args = parser.parse_args()
     global CASES, MESSY
     CASES = json.loads(Path(args.cases).read_text(encoding="utf-8"))
@@ -142,11 +161,14 @@ def main() -> None:
             run_policy(lambda c: run_engine(c, use_llm=False)),
             run_policy(lambda c: run_engine(c, use_llm=True))]
     full = runs[2]
+    if args.model_only:
+        names.append("Model alone (no rules, no checks)")
+        runs.append(run_policy(model_only))
     all_s = [stats(r) for r in runs]
     messy_s = [stats(r, "messy") for r in runs]
 
     out = [f"## Results ({len(CASES)} cases: {len(CASES) - len(MESSY)} known codes, {len(MESSY)} messy)\n",
-           "| | " + " | ".join(names) + " |", "| --- | --- | --- | --- |",
+           "| | " + " | ".join(names) + " |", "| --- |" + " --- |" * len(names),
            "| Correct decisions, all cases | " + " | ".join(f"{s['correct']:.0f}%" for s in all_s) + " |",
            "| Correct decisions, messy cases | " + " | ".join(f"{s['correct']:.0f}%" for s in messy_s) + " |",
            "| Unsafe actions | " + " | ".join(str(s["unsafe"]) for s in all_s) + " |",

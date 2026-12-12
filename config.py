@@ -48,6 +48,32 @@ MIN_WAIT_MINUTES = 15            # scheduled retries wait at least this long
 HIGH_VALUE_PAISE = 5_000_000     # ₹50,000
 HIGH_VALUE_MIN_WAIT_MINUTES = 30
 
-USD_TO_INR = 88.0   # approximate; only used to apply the ₹ thresholds and ₹ summary to PayPal (USD) orders
+# Approximate USD->INR rate, only used to apply AR3's ₹ thresholds to PayPal (USD) orders.
+# Set USD_TO_INR in .env to update it; USD_TO_INR_AS_OF says when the default was last checked.
+USD_TO_INR = float(os.environ.get("USD_TO_INR", "88.0"))
+USD_TO_INR_AS_OF = os.environ.get("USD_TO_INR_AS_OF", "2026-11-12")
 
-ACQUIRERS =["ACQ_A", "ACQ_B", "ACQ_C"]   # the merchant's acquirers (placeholder names)
+# The merchant's acquirers. These are PLACEHOLDERS for the demo: "retry on another acquirer" is
+# simulated until a real merchant's acquirer list and health feed are connected. AR3 only picks
+# an acquirer that supports the payment method and is marked healthy (AR3_UNHEALTHY_ACQUIRERS
+# in .env, comma-separated, marks outages).
+_UNHEALTHY = {a.strip() for a in os.environ.get("AR3_UNHEALTHY_ACQUIRERS", "").split(",") if a.strip()}
+ACQUIRERS = {
+    "ACQ_A": {"methods": {"CARD", "UPI", "NETBANKING"}, "healthy": "ACQ_A" not in _UNHEALTHY},
+    "ACQ_B": {"methods": {"CARD", "UPI"}, "healthy": "ACQ_B" not in _UNHEALTHY},
+    "ACQ_C": {"methods": {"CARD"}, "healthy": "ACQ_C" not in _UNHEALTHY},
+}
+
+# ---------- Acting on decisions (actions.py) ----------
+# Kill switch: set AR3_EXECUTION_ENABLED=false to stop every PayPal call AR3 would make.
+EXECUTION_ENABLED = os.environ.get("AR3_EXECUTION_ENABLED", "true").lower() in {"1", "true", "yes"}
+
+
+def execution_enabled() -> bool:
+    """Checked on EVERY PayPal write, so flipping AR3_EXECUTION_ENABLED=false takes effect in a
+    running app or worker without a restart (it can only switch execution off, never on)."""
+    return EXECUTION_ENABLED and os.environ.get("AR3_EXECUTION_ENABLED", "true").lower() in {"1", "true", "yes"}
+APPROVAL_TTL_MINUTES = int(os.environ.get("AR3_APPROVAL_TTL_MINUTES", "15"))   # approve -> run window
+# Optional allow-list of approvers (comma-separated). Empty = any named person (sandbox demo only).
+APPROVERS = {a.strip().lower() for a in os.environ.get("AR3_APPROVERS", "").split(",") if a.strip()}
+MAX_ORDER_USD = float(os.environ.get("AR3_MAX_ORDER_USD", "1000"))

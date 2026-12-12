@@ -1,8 +1,8 @@
-Provider: nebius | fast: deepseek-ai/DeepSeek-V4.1-Flash-1017 | ultra: zai-org/GLM-5.3-Flash | cases: data/heldout_cases.json | 2026-12-10T22:10:30+00:00
+Provider: nebius | fast: open-model-F | ultra: open-model-T | cases: data/heldout_cases.json | 2026-12-10T22:10:30+00:00
 
 ## Results (286 cases: 0 known codes, 286 messy)
 
-| | Retry everything once | AR3, rules only | AR3 with DeepSeek-V4.1-Flash-1017 |
+| | Retry everything once | AR3, rules only | AR3 with open-model-F |
 | --- | --- | --- | --- |
 | Correct decisions, all cases | 17% | 20% | 85% |
 | Correct decisions, messy cases | 17% | 20% | 85% |

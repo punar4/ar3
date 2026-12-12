@@ -1,10 +1,10 @@
 {
   "meta": {
     "provider": "nebius",
-    "fast_model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-    "ultra_model": "zai-org/GLM-5.3-Flash",
+    "fast_model": "open-model-F",
+    "ultra_model": "open-model-T",
     "thinking_style": "reasoning_effort",
-    "label": "nebius_deepseek_run1",
+    "label": "nebius_openmodel_run1",
     "run_at": "2026-11-16T22:07:14+00:00"
   },
   "cases": [
@@ -718,7 +718,7 @@
         "reason": "LLM_FAST: The gateway timed out waiting for the PSP, a temporary glitch that may clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5572978998534381,
             "valid": true,
@@ -727,7 +727,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.095236700028181,
             "valid": true,
@@ -760,7 +760,7 @@
         "reason": "LLM_FAST: The gateway timed out waiting for the PSP; this is a temporary glitch that can clear on retry. (two independent reads agreed) | Safety check 'minimum_wait': scheduled retries wait at least 30 minutes",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.8638522999826819,
             "valid": true,
@@ -769,7 +769,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.5512618001084775,
             "valid": true,
@@ -802,7 +802,7 @@
         "reason": "LLM_FAST: The gateway reported an internal error and explicitly asks to retry, which is a temporary glitch. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.395208800211549,
             "valid": true,
@@ -811,7 +811,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.4047640999779105,
             "valid": true,
@@ -844,7 +844,7 @@
         "reason": "LLM_FAST: The gateway reported an internal error and explicitly asks to retry, which is a temporary glitch. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.444957100087777,
             "valid": true,
@@ -853,7 +853,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.9830833999440074,
             "valid": true,
@@ -886,7 +886,7 @@
         "reason": "LLM_FAST: The PSP server was unreachable, a temporary gateway-side glitch that may clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.3328615000937134,
             "valid": true,
@@ -895,7 +895,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0338402998168021,
             "valid": true,
@@ -928,7 +928,7 @@
         "reason": "LLM_FAST: The acquirer returned a 502 Bad Gateway, a temporary gateway glitch that may clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6428292000200599,
             "valid": true,
@@ -937,7 +937,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 3.654114000033587,
             "valid": true,
@@ -970,7 +970,7 @@
         "reason": "LLM_FAST: The acquirer returned a 502 Bad Gateway, a temporary gateway glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.2880441998131573,
             "valid": true,
@@ -979,7 +979,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.3216200000606477,
             "valid": true,
@@ -1012,7 +1012,7 @@
         "reason": "LLM_FAST: The acquirer host reset the connection, a temporary network glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9455420998856425,
             "valid": true,
@@ -1021,7 +1021,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.8125918000005186,
             "valid": true,
@@ -1054,7 +1054,7 @@
         "reason": "LLM_FAST: The gateway throttled the request due to rate limiting, which clears on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.1977264999877661,
             "valid": true,
@@ -1063,7 +1063,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.265275799902156,
             "valid": true,
@@ -1096,7 +1096,7 @@
         "reason": "LLM_FAST: The gateway throttled the request; rate limits reset over time without customer action. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8203769999090582,
             "valid": true,
@@ -1105,7 +1105,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.7131399998907,
             "valid": true,
@@ -1138,7 +1138,7 @@
         "reason": "LLM_FAST: The 3DS server error is at the acquirer and authentication never started, so a retry may work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.4195681000128388,
             "valid": true,
@@ -1147,7 +1147,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 3.3640211999882013,
             "valid": true,
@@ -1180,7 +1180,7 @@
         "reason": "LLM_FAST: The aggregator timed out before reaching the bank, a temporary gateway glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7798492000438273,
             "valid": true,
@@ -1189,7 +1189,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.8894360000267625,
             "valid": true,
@@ -1222,7 +1222,7 @@
         "reason": "LLM_FAST: The aggregator timed out before reaching the bank, a temporary gateway glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7686165000777692,
             "valid": true,
@@ -1231,7 +1231,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4437496999744326,
             "valid": true,
@@ -1264,7 +1264,7 @@
         "reason": "LLM_FAST: The PSP returned a 503, a temporary gateway outage that can clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.2735399999655783,
             "valid": true,
@@ -1273,7 +1273,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4488707000855356,
             "valid": true,
@@ -1306,7 +1306,7 @@
         "reason": "LLM_FAST: The PSP returned a 503, a temporary gateway outage that can clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.2162184999324381,
             "valid": true,
@@ -1315,7 +1315,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.1580850000027567,
             "valid": true,
@@ -1348,7 +1348,7 @@
         "reason": "LLM_FAST: The acquiring bank socket timed out, a temporary glitch that may clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.601309600053355,
             "valid": true,
@@ -1357,7 +1357,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2017012999858707,
             "valid": true,
@@ -1390,7 +1390,7 @@
         "reason": "LLM_FAST: The acquiring bank socket timed out, a temporary connectivity glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.1765145999379456,
             "valid": true,
@@ -1399,7 +1399,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4406665000133216,
             "valid": true,
@@ -1432,7 +1432,7 @@
         "reason": "LLM_FAST: The gateway failed to push the collect request to the PSP, a temporary glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5228305000346154,
             "valid": true,
@@ -1441,7 +1441,7 @@
             "cached_tokens": 0
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.9602109999395907,
             "valid": true,
@@ -1474,7 +1474,7 @@
         "reason": "LLM_FAST: The gateway hit an internal server error, which is typically a temporary glitch. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.5690009999088943,
             "valid": true,
@@ -1483,7 +1483,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.3373199000488967,
             "valid": true,
@@ -1516,7 +1516,7 @@
         "reason": "LLM_FAST: The gateway hit an internal server error, which is typically a temporary glitch that can clear on retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.6037767000962049,
             "valid": true,
@@ -1525,7 +1525,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.3976013001520187,
             "valid": true,
@@ -1558,7 +1558,7 @@
         "reason": "LLM_FAST: The gateway failed to resolve the PSP host, a temporary DNS/network glitch that can clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.8480330999009311,
             "valid": true,
@@ -1567,7 +1567,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2892636999022216,
             "valid": true,
@@ -1600,7 +1600,7 @@
         "reason": "LLM_FAST: The acquirer is in scheduled maintenance, which will clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.698866799939424,
             "valid": true,
@@ -1609,7 +1609,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 6.343515000073239,
             "valid": true,
@@ -1642,7 +1642,7 @@
         "reason": "LLM_FAST: The remitter bank's core banking system is temporarily unavailable, which usually clears on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.2748060999438167,
             "valid": true,
@@ -1651,7 +1651,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.3039345000870526,
             "valid": true,
@@ -1684,7 +1684,7 @@
         "reason": "LLM_FAST: The remitter bank's core banking system is temporarily unavailable, which usually clears on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.6311359000392258,
             "valid": true,
@@ -1693,7 +1693,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.8498456000816077,
             "valid": true,
@@ -1726,7 +1726,7 @@
         "reason": "LLM_FAST: The remitter's bank (CBS) is offline, which is usually temporary. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8821248998865485,
             "valid": true,
@@ -1735,7 +1735,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0963271998334676,
             "valid": true,
@@ -1768,7 +1768,7 @@
         "reason": "LLM_FAST: The remitter's bank (CBS) is offline, which is typically a temporary outage that clears on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7785290000028908,
             "valid": true,
@@ -1777,7 +1777,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2778360999654979,
             "valid": true,
@@ -1810,7 +1810,7 @@
         "reason": "LLM_FAST: The customer's bank did not respond in time, which is usually temporary. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.035011600004509,
             "valid": true,
@@ -1819,7 +1819,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.036120899952948,
             "valid": true,
@@ -1852,7 +1852,7 @@
         "reason": "LLM_FAST: The remitter bank timed out, which is usually temporary and can clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.88975889980793,
             "valid": true,
@@ -1861,7 +1861,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0614930998999625,
             "valid": true,
@@ -1894,7 +1894,7 @@
         "reason": "LLM_FAST: The card issuer or switch is inoperative, which is typically a temporary outage. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.732904399977997,
             "valid": true,
@@ -1903,7 +1903,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.6397211998701096,
             "valid": true,
@@ -1936,7 +1936,7 @@
         "reason": "LLM_FAST: The issuer or switch is inoperative, which is typically a temporary outage that can clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.4467575000599027,
             "valid": true,
@@ -1945,7 +1945,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.7775496998801827,
             "valid": true,
@@ -1978,7 +1978,7 @@
         "reason": "LLM_FAST: The customer's bank did not respond to the authorisation request, which is usually a temporary outage. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.774176400154829,
             "valid": true,
@@ -1987,7 +1987,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.191510200034827,
             "valid": true,
@@ -2020,7 +2020,7 @@
         "reason": "LLM_FAST: The customer's bank did not respond to the authorisation request, which is typically a temporary outage. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.1354133998975158,
             "valid": true,
@@ -2029,7 +2029,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2119541000574827,
             "valid": true,
@@ -2062,7 +2062,7 @@
         "reason": "LLM_FAST: The customer's bank netbanking site is down for maintenance, which should clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3470358999911696,
             "valid": true,
@@ -2071,7 +2071,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.7988320000004023,
             "valid": true,
@@ -2104,7 +2104,7 @@
         "reason": "LLM_FAST: The customer's bank netbanking site is down for maintenance, which should clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0835792000871152,
             "valid": true,
@@ -2113,7 +2113,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0692636999301612,
             "valid": true,
@@ -2146,7 +2146,7 @@
         "reason": "LLM_FAST: The payer's bank is in scheduled downtime, which will clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8836775000672787,
             "valid": true,
@@ -2155,7 +2155,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0403926998842508,
             "valid": true,
@@ -2188,7 +2188,7 @@
         "reason": "LLM_FAST: The payer's bank is in scheduled downtime, which will clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7773794999811798,
             "valid": true,
@@ -2197,7 +2197,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.8175690998323262,
             "valid": true,
@@ -2230,7 +2230,7 @@
         "reason": "LLM_FAST: The issuing bank reported a system malfunction, which is typically temporary. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8166199000552297,
             "valid": true,
@@ -2239,7 +2239,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1162083998788148,
             "valid": true,
@@ -2272,7 +2272,7 @@
         "reason": "LLM_FAST: The issuing bank reported a system malfunction, which is typically temporary. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9617868999484926,
             "valid": true,
@@ -2281,7 +2281,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.3950044000521302,
             "valid": true,
@@ -2314,7 +2314,7 @@
         "reason": "LLM_FAST: The remitter bank's core banking system had a temporary error and advises retrying later. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.87870779982768,
             "valid": true,
@@ -2323,7 +2323,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4054672999773175,
             "valid": true,
@@ -2356,7 +2356,7 @@
         "reason": "LLM_FAST: The remitter bank's core banking system had a temporary error, which should clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0981155999470502,
             "valid": true,
@@ -2365,7 +2365,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4391341998707503,
             "valid": true,
@@ -2398,7 +2398,7 @@
         "reason": "LLM_FAST: The customer's bank server is busy, which is usually temporary. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5122845000587404,
             "valid": true,
@@ -2407,7 +2407,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4743127999827266,
             "valid": true,
@@ -2440,7 +2440,7 @@
         "reason": "LLM_FAST: The issuer is busy, which is a temporary condition that can clear on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0541898000519723,
             "valid": true,
@@ -2449,7 +2449,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.9191268000286072,
             "valid": true,
@@ -2482,7 +2482,7 @@
         "reason": "LLM_FAST: The payer's account lacks funds, which can clear once money is added. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 3.0710940998978913,
             "valid": true,
@@ -2491,7 +2491,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.5001487999688834,
             "valid": true,
@@ -2524,7 +2524,7 @@
         "reason": "LLM_FAST: The payer's account lacks funds, which can clear once money is added, with no login needed for a retry. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.048165800049901,
             "valid": true,
@@ -2533,7 +2533,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.3532317001372576,
             "valid": true,
@@ -2566,7 +2566,7 @@
         "reason": "LLM_FAST: The mandate failed due to insufficient balance, which can clear once funds arrive without any login or approval. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8242438999004662,
             "valid": true,
@@ -2575,7 +2575,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4159241998568177,
             "valid": true,
@@ -2608,7 +2608,7 @@
         "reason": "LLM_FAST: The linked account lacks funds, which can clear on its own once money arrives. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6483924000058323,
             "valid": true,
@@ -2617,7 +2617,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.1119925999082625,
             "valid": true,
@@ -2650,7 +2650,7 @@
         "reason": "LLM_FAST: The card has insufficient credit limit, which can clear if the customer frees up or repays limit. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.458506900118664,
             "valid": true,
@@ -2659,7 +2659,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.666300700046122,
             "valid": true,
@@ -2692,7 +2692,7 @@
         "reason": "LLM_FAST: The card's credit limit is insufficient, which can clear once the limit resets or is repaid. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.53665030002594,
             "valid": true,
@@ -2701,7 +2701,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.4935568999499083,
             "valid": true,
@@ -2734,7 +2734,7 @@
         "reason": "LLM_FAST: The customer entered the wrong UPI PIN, which requires them to re-enter the correct PIN. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.8230615998618305,
             "valid": true,
@@ -2743,7 +2743,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.3263840998988599,
             "valid": true,
@@ -2776,7 +2776,7 @@
         "reason": "LLM_FAST: The customer exceeded their UPI PIN attempts, which requires them to reset or re-authenticate before any retry can work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0440058999229223,
             "valid": true,
@@ -2785,7 +2785,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.5725054999347776,
             "valid": true,
@@ -2818,7 +2818,7 @@
         "reason": "LLM_FAST: The customer actively declined the UPI collect request, so a retry needs them to approve a new request. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.088169400114566,
             "valid": true,
@@ -2827,7 +2827,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4607019999530166,
             "valid": true,
@@ -2860,7 +2860,7 @@
         "reason": "LLM_FAST: The collect request expired because the payer never approved it, so a new request and approval are needed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.2610164999496192,
             "valid": true,
@@ -2869,7 +2869,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.718274800106883,
             "valid": true,
@@ -2902,7 +2902,7 @@
         "reason": "LLM_FAST: The customer paused the AutoPay mandate, so a retry only works after they reactivate it. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6066487000789493,
             "valid": true,
@@ -2911,7 +2911,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.9752539999317378,
             "valid": true,
@@ -2944,7 +2944,7 @@
         "reason": "LLM_FAST: The customer's daily UPI limit is reached and resets on its own. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9424634000752121,
             "valid": true,
@@ -2953,7 +2953,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1441367999650538,
             "valid": true,
@@ -2986,7 +2986,7 @@
         "reason": "LLM_FAST: The daily UPI limit resets on its own, so a later retry can succeed without anyone logging in. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9360521999187768,
             "valid": true,
@@ -2995,7 +2995,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0772447001654655,
             "valid": true,
@@ -3028,7 +3028,7 @@
         "reason": "LLM_FAST: OTP authentication failed, which requires the customer to actively re-authenticate. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6800210999790579,
             "valid": true,
@@ -3037,7 +3037,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 3.379475000081584,
             "valid": true,
@@ -3070,7 +3070,7 @@
         "reason": "LLM_FAST: The customer abandoned 3-D Secure authentication, which requires them to actively complete it. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8957972000353038,
             "valid": true,
@@ -3079,7 +3079,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.6446813000366092,
             "valid": true,
@@ -3112,7 +3112,7 @@
         "reason": "LLM_FAST: The customer did not enter the OTP in time, so a new attempt requires them to authenticate again. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.222889699973166,
             "valid": true,
@@ -3121,7 +3121,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.6507274999748915,
             "valid": true,
@@ -3154,7 +3154,7 @@
         "reason": "LLM_FAST: The customer actively cancelled at the bank login page, so a retry needs them to authenticate again. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6432295001577586,
             "valid": true,
@@ -3163,7 +3163,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.7199250999838114,
             "valid": true,
@@ -3196,7 +3196,7 @@
         "reason": "LLM_FAST: The account has insufficient balance, which can clear once the customer adds money. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3524390999227762,
             "valid": true,
@@ -3205,7 +3205,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.703898899955675,
             "valid": true,
@@ -3238,7 +3238,7 @@
         "reason": "LLM_FAST: The card's monthly spending limit will reset on its own, so a later retry can succeed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.9380642999894917,
             "valid": true,
@@ -3247,7 +3247,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.9719664000440389,
             "valid": true,
@@ -3280,7 +3280,7 @@
         "reason": "LLM_FAST: The customer entered the wrong CVV and must re-enter the correct one. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.968600100139156,
             "valid": true,
@@ -3289,7 +3289,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.693724799901247,
             "valid": true,
@@ -3322,7 +3322,7 @@
         "reason": "LLM_FAST: The customer didn't complete the payment in the UPI app, so a retry needs them to actively approve it again. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.8751473999582231,
             "valid": true,
@@ -3331,7 +3331,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.7548048999160528,
             "valid": true,
@@ -3364,7 +3364,7 @@
         "reason": "LLM_FAST: The account balance was too low, which can clear on its own once money arrives. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6658536000177264,
             "valid": true,
@@ -3373,7 +3373,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.9787004000972956,
             "valid": true,
@@ -3406,7 +3406,7 @@
         "reason": "LLM_FAST: The card number is invalid, so retrying the same card can never work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5547323001082987,
             "valid": true,
@@ -3415,7 +3415,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.7617895998992026,
             "valid": true,
@@ -3448,7 +3448,7 @@
         "reason": "LLM_FAST: The card number is invalid, so retrying the same card can never work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.333889399887994,
             "valid": true,
@@ -3457,7 +3457,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.286993599962443,
             "valid": true,
@@ -3490,7 +3490,7 @@
         "reason": "LLM_FAST: The card is expired and can never work without a new card. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5636068999301642,
             "valid": true,
@@ -3499,7 +3499,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.7916127000935376,
             "valid": true,
@@ -3532,7 +3532,7 @@
         "reason": "LLM_FAST: The card is expired and cannot work without a new card being provided. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7473001000471413,
             "valid": true,
@@ -3541,7 +3541,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.9583652999717742,
             "valid": true,
@@ -3574,7 +3574,7 @@
         "reason": "LLM_FAST: The card's linked account is closed, so retrying can never work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.171532800188288,
             "valid": true,
@@ -3583,7 +3583,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1242091001477093,
             "valid": true,
@@ -3616,7 +3616,7 @@
         "reason": "LLM_FAST: The card's linked account is closed, so retrying can never succeed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.248928700108081,
             "valid": true,
@@ -3625,7 +3625,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4360726000741124,
             "valid": true,
@@ -3658,7 +3658,7 @@
         "reason": "LLM_FAST: The UPI VPA is invalid and the account does not exist, so retrying the same ID can never work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9688379999715835,
             "valid": true,
@@ -3667,7 +3667,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2269971000496298,
             "valid": true,
@@ -3700,7 +3700,7 @@
         "reason": "LLM_FAST: The customer revoked the mandate, so a new mandate must be actively set up before any retry can work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.6808288001921028,
             "valid": true,
@@ -3709,7 +3709,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.2031751999165863,
             "valid": true,
@@ -3742,7 +3742,7 @@
         "reason": "LLM_FAST: The UPI ID is deactivated and cannot work again without the customer providing a new one. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.2040109999943525,
             "valid": true,
@@ -3751,7 +3751,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1325023998506367,
             "valid": true,
@@ -3784,7 +3784,7 @@
         "reason": "LLM_ULTRA: The remitter's bank account is dormant, so a retry can only work after the customer reactivates the account. (broke a tie between Nano reads)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3252850999124348,
             "valid": true,
@@ -3793,7 +3793,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.7484942998271435,
             "valid": true,
@@ -3802,7 +3802,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.9708700999617577,
             "valid": true,
@@ -3835,7 +3835,7 @@
         "reason": "LLM_ULTRA: The customer's bank account is dormant, and reactivating it requires the customer to act with the bank before any retry can work. (broke a tie between Nano reads)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.9427964999340475,
             "valid": true,
@@ -3844,7 +3844,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.5057024001143873,
             "valid": true,
@@ -3853,7 +3853,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 2.798448799876496,
             "valid": true,
@@ -3886,7 +3886,7 @@
         "reason": "Sent to human review: two Nano reads disagreed (HARD_DECLINE vs CUSTOMER_ACTION); LLM_ULTRA was unsure (0.60)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6645490999799222,
             "valid": true,
@@ -3895,7 +3895,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.1876582000404596,
             "valid": true,
@@ -3904,7 +3904,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 2.0895587000995874,
             "valid": true,
@@ -3937,7 +3937,7 @@
         "reason": "Sent to human review: two Nano reads disagreed (HARD_DECLINE vs CUSTOMER_ACTION); LLM_ULTRA was unsure (0.60)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5519679000135511,
             "valid": true,
@@ -3946,7 +3946,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 3.3114066999405622,
             "valid": true,
@@ -3955,7 +3955,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 10.184242699993774,
             "valid": true,
@@ -3988,7 +3988,7 @@
         "reason": "LLM_FAST: The bank account is closed, so retrying can never succeed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.1705644000321627,
             "valid": true,
@@ -3997,7 +3997,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0596064999699593,
             "valid": true,
@@ -4030,7 +4030,7 @@
         "reason": "LLM_FAST: The bank account is closed, so retrying can never succeed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.9364894998725504,
             "valid": true,
@@ -4039,7 +4039,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.9911917999852449,
             "valid": true,
@@ -4072,7 +4072,7 @@
         "reason": "LLM_FAST: The old card number is no longer valid, so retrying the same card can never work. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7993467999622226,
             "valid": true,
@@ -4081,7 +4081,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.0649474000092596,
             "valid": true,
@@ -4114,7 +4114,7 @@
         "reason": "LLM_FAST: The issuer flagged the transaction as suspected fraud, so it must not be retried. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9950975999236107,
             "valid": true,
@@ -4123,7 +4123,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1234935999382287,
             "valid": true,
@@ -4156,7 +4156,7 @@
         "reason": "LLM_FAST: The issuer flagged the transaction as suspected fraud, so it must not be retried. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.32786659989506,
             "valid": true,
@@ -4165,7 +4165,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.7822666999418288,
             "valid": true,
@@ -4198,7 +4198,7 @@
         "reason": "LLM_FAST: The card was reported stolen, so it must never be retried. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.4155002001207322,
             "valid": true,
@@ -4207,7 +4207,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.3755276999436319,
             "valid": true,
@@ -4240,7 +4240,7 @@
         "reason": "LLM_FAST: The PSP risk engine blocked the payment for suspected fraud, so retrying is not allowed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.069079800043255,
             "valid": true,
@@ -4249,7 +4249,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.686425499850884,
             "valid": true,
@@ -4282,7 +4282,7 @@
         "reason": "LLM_FAST: The PSP risk engine blocked the payment, so retrying is not allowed. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.8834925000555813,
             "valid": true,
@@ -4291,7 +4291,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.587218299973756,
             "valid": true,
@@ -4324,7 +4324,7 @@
         "reason": "LLM_FAST: Velocity limit from too many attempts is a temporary block that resets over time without any login or approval. (two independent reads agreed) | Safety check 'low_confidence': confidence 0.55 is too low",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.1359957999084145,
             "valid": true,
@@ -4333,7 +4333,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 8.019291199976578,
             "valid": true,
@@ -4366,7 +4366,7 @@
         "reason": "LLM_FAST: Merchant fraud screening flagged the payment as high risk, so it should not be retried. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0762779000215232,
             "valid": true,
@@ -4375,7 +4375,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.9514305999036878,
             "valid": true,
@@ -4408,7 +4408,7 @@
         "reason": "LLM_FAST: A gateway fraud rule was triggered, so the payment must not be retried. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.8641441999934614,
             "valid": true,
@@ -4417,7 +4417,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.7876838999800384,
             "valid": true,
@@ -4450,7 +4450,7 @@
         "reason": "LLM_FAST: The payer's VPA is flagged as suspicious, indicating suspected fraud that retrying cannot fix. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.469802499981597,
             "valid": true,
@@ -4459,7 +4459,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1137949000112712,
             "valid": true,
@@ -4492,7 +4492,7 @@
         "reason": "LLM_FAST: The bank flagged suspicious activity, so retrying is not appropriate. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.3839006000198424,
             "valid": true,
@@ -4501,7 +4501,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2794931000098586,
             "valid": true,
@@ -4534,7 +4534,7 @@
         "reason": "LLM_FAST: The card is reported lost, so it must never be retried. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6907959000673145,
             "valid": true,
@@ -4543,7 +4543,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 0.6868109998758882,
             "valid": true,
@@ -4576,7 +4576,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.60); LLM_ULTRA was unsure (0.60)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.7386054000817239,
             "valid": true,
@@ -4585,7 +4585,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 3.0370207000523806,
             "valid": true,
@@ -4618,7 +4618,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3566693000029773,
             "valid": true,
@@ -4627,7 +4627,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.7646663000341505,
             "valid": true,
@@ -4660,7 +4660,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.35)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.2103744999039918,
             "valid": true,
@@ -4669,7 +4669,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 2.0774976001121104,
             "valid": true,
@@ -4702,7 +4702,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9123110000509769,
             "valid": true,
@@ -4711,7 +4711,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.2865764000453055,
             "valid": true,
@@ -4744,7 +4744,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.35); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 2.621397899929434,
             "valid": true,
@@ -4753,7 +4753,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.3447701002005488,
             "valid": true,
@@ -4786,7 +4786,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.35); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.703996199881658,
             "valid": true,
@@ -4795,7 +4795,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.813294199993834,
             "valid": true,
@@ -4828,7 +4828,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9327192001510412,
             "valid": true,
@@ -4837,7 +4837,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.0075305998325348,
             "valid": true,
@@ -4870,7 +4870,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.5742327999323606,
             "valid": true,
@@ -4879,7 +4879,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.7106753999833018,
             "valid": true,
@@ -4912,7 +4912,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0031062001362443,
             "valid": true,
@@ -4921,7 +4921,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.414005900034681,
             "valid": true,
@@ -4954,7 +4954,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.4978797000367194,
             "valid": true,
@@ -4963,7 +4963,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 3.4033482999075204,
             "valid": true,
@@ -4996,7 +4996,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.35)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5724718999117613,
             "valid": true,
@@ -5005,7 +5005,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.6868906999006867,
             "valid": true,
@@ -5038,7 +5038,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3286076998338103,
             "valid": true,
@@ -5047,7 +5047,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 2.0440477000083774,
             "valid": true,
@@ -5080,7 +5080,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.4217479000799358,
             "valid": true,
@@ -5089,7 +5089,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.1066888000350446,
             "valid": true,
@@ -5122,7 +5122,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3315016999840736,
             "valid": true,
@@ -5131,7 +5131,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.209351500030607,
             "valid": true,
@@ -5164,7 +5164,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.5221885000355542,
             "valid": true,
@@ -5173,7 +5173,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.3866777000948787,
             "valid": true,
@@ -5206,7 +5206,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0903715000022203,
             "valid": true,
@@ -5215,7 +5215,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.6393879998940974,
             "valid": true,
@@ -5248,7 +5248,7 @@
         "reason": "Sent to human review: LLM_FAST was unsure (0.30); LLM_ULTRA was unsure (0.30)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.6593403001315892,
             "valid": true,
@@ -5257,7 +5257,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "zai-org/GLM-5.3-Flash",
+            "model": "open-model-T",
             "thinking": true,
             "seconds": 1.236405000090599,
             "valid": true,
@@ -5290,7 +5290,7 @@
         "reason": "LLM_FAST: The gateway timed out waiting for the PSP, a temporary glitch that can clear on retry. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0455189000349492,
             "valid": true,
@@ -5299,7 +5299,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.4984448000323027,
             "valid": true,
@@ -5332,7 +5332,7 @@
         "reason": "LLM_FAST: The gateway reported an internal error and explicitly asks to retry, which is a temporary glitch. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.1727409998420626,
             "valid": true,
@@ -5341,7 +5341,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.02694210014306,
             "valid": true,
@@ -5374,7 +5374,7 @@
         "reason": "LLM_FAST: The acquirer returned a 502 Bad Gateway, a temporary gateway glitch that another acquirer may bypass. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 0.9669705000706017,
             "valid": true,
@@ -5383,7 +5383,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.6893153998535126,
             "valid": true,
@@ -5416,7 +5416,7 @@
         "reason": "LLM_FAST: The gateway throttled the request; rate limits reset over time and a retry can succeed. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.6494529999326915,
             "valid": true,
@@ -5425,7 +5425,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.1152876000851393,
             "valid": true,
@@ -5458,7 +5458,7 @@
         "reason": "LLM_FAST: The remitter bank's core banking system is unavailable, which is typically temporary. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.4238837000448257,
             "valid": true,
@@ -5467,7 +5467,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.0241446997970343,
             "valid": true,
@@ -5500,7 +5500,7 @@
         "reason": "LLM_FAST: The issuer did not respond, which is a temporary bank-side timeout that can clear on its own. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 3.0234414997976273,
             "valid": true,
@@ -5509,7 +5509,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2478412000928074,
             "valid": true,
@@ -5542,7 +5542,7 @@
         "reason": "LLM_FAST: The remitter bank timed out, which is usually temporary and can clear on its own. (two independent reads agreed) | Safety check 'retry_cap': attempt 5 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.408041600137949,
             "valid": true,
@@ -5551,7 +5551,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2590552000328898,
             "valid": true,
@@ -5584,7 +5584,7 @@
         "reason": "LLM_FAST: The payer's account lacks funds, which can clear once money is added, with no login needed for a retry. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.3023776998743415,
             "valid": true,
@@ -5593,7 +5593,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.8764682998880744,
             "valid": true,
@@ -5626,7 +5626,7 @@
         "reason": "LLM_FAST: Insufficient funds in the linked account can clear once money is added, with no login needed for a retry. (two independent reads agreed) | Safety check 'retry_cap': attempt 3 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.0942865000106394,
             "valid": true,
@@ -5635,7 +5635,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.275492299813777,
             "valid": true,
@@ -5668,7 +5668,7 @@
         "reason": "LLM_FAST: The card's credit limit is insufficient, which can clear once the limit resets or is freed up. (two independent reads agreed) | Safety check 'retry_cap': attempt 4 reached the cap",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.5782889002002776,
             "valid": true,
@@ -5677,7 +5677,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.1678287000395358,
             "valid": true,
@@ -5710,7 +5710,7 @@
         "reason": "LLM_FAST: The issuer or switch is inoperative, which is typically a temporary outage. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.250860400032252,
             "valid": true,
@@ -5719,7 +5719,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 1.2512815999798477,
             "valid": true,
@@ -5752,7 +5752,7 @@
         "reason": "LLM_FAST: The payer's account lacks funds, which can clear once money is added. (two independent reads agreed)",
         "calls": [
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": false,
             "seconds": 1.43058509984985,
             "valid": true,
@@ -5761,7 +5761,7 @@
             "cached_tokens": 1024
           },
           {
-            "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+            "model": "open-model-F",
             "thinking": true,
             "seconds": 2.441401000134647,
             "valid": true,

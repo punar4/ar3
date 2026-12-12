@@ -1,0 +1,75 @@
+"""api.py and ar3_mcp.py: auth, rate limits, size caps, merchant isolation, clean errors."""
+
+import pytest
+from fastapi.testclient import TestClient
+
+import api
+import limits
+from ar3_mcp import decide_failed_payment
+
+KEY_A = "a" * 32
+KEY_B = "b" * 32
+BODY = {"payment": {"payment_id": "pay_1", "amount_paise": 49900, "method": "CARD",
+                    "channel": "RECURRING", "error_code": "51"}, "use_model": False}
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setenv("AR3_API_KEYS", f"shop_a:{KEY_A},shop_b:{KEY_B},weak:short")
+    monkeypatch.setattr(api, "_rate", limits.SlidingWindow(3, 60))
+    return TestClient(api.app)
+
+
+def test_no_key_or_wrong_key_is_refused(client):
+    assert client.post("/v1/decide", json=BODY).status_code == 401
+    assert client.post("/v1/decide", json=BODY, headers={"X-API-Key": "x" * 32}).status_code == 401
+    assert client.post("/v1/decide", json=BODY, headers={"X-API-Key": "short"}).status_code == 401
+
+
+def test_valid_key_gets_a_signed_decision_scoped_to_its_merchant(client):
+    r = client.post("/v1/decide", json=BODY | {"payment": BODY["payment"] | {"merchant_id": "shop_b"}},
+                    headers={"X-API-Key": KEY_A})
+    assert r.status_code == 200 and r.json()["signature"]
+    v = client.post("/v1/verify", json={"decision": r.json()}, headers={"X-API-Key": KEY_A})
+    assert v.json() == {"valid": True}
+
+
+def test_merchants_have_separate_attempt_counts(client):
+    for _ in range(2):
+        a = client.post("/v1/decide", json=BODY, headers={"X-API-Key": KEY_A})
+    b = client.post("/v1/decide", json=BODY, headers={"X-API-Key": KEY_B})
+    assert a.json()["attempt_number"] == 2   # shop_a's repeat counts as its next attempt
+    assert b.json()["attempt_number"] == 1   # same payment id at shop_b: its own count
+
+
+def test_rate_limit_per_key(client):
+    codes = [client.post("/v1/decide", json=BODY, headers={"X-API-Key": KEY_A}).status_code
+             for _ in range(4)]
+    assert codes[:3] == [200, 200, 200] and codes[3] == 429
+
+
+def test_oversized_and_invalid_bodies_are_refused(client):
+    big = BODY | {"payment": BODY["payment"] | {"error_description": "x" * 9000}}
+    assert client.post("/v1/decide", json=big, headers={"X-API-Key": KEY_A}).status_code == 413
+    bad = BODY | {"payment": BODY["payment"] | {"payment_id": "../../x"}}
+    assert client.post("/v1/decide", json=bad, headers={"X-API-Key": KEY_A}).status_code == 422
+    chunked = client.post("/v1/decide", content=iter([b"{}"]), headers={"X-API-Key": KEY_A})
+    assert chunked.status_code == 411
+
+
+def test_docs_are_not_public(client):
+    assert client.get("/docs").status_code == 404 and client.get("/openapi.json").status_code == 404
+
+
+def test_mcp_bad_input_gets_a_clean_safe_refusal():
+    for kwargs in ({"method": "BITCOIN"}, {"amount_usd": "abc"}, {"payment_id": "../x"},
+                   {"error_description": "x" * 600}, {"payment_id": ""}):
+        d = decide_failed_payment("INTERNAL_SERVER_ERROR", **({"payment_id": "ORDERBAD1"} | kwargs))
+        assert "error" in d and d["action"] == "HUMAN_REVIEW" and "Do not retry" in d["agent_instruction"]
+
+
+def test_mcp_counts_attempts_itself():
+    for n in (1, 2, 3):
+        decide_failed_payment("INTERNAL_SERVER_ERROR", payment_id="ORDERX", attempt_number=n)
+    d = decide_failed_payment("INTERNAL_SERVER_ERROR", payment_id="ORDERX", attempt_number=1)
+    assert d["action"] == "STOP" and d["attempt_number"] == 3

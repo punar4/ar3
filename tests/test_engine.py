@@ -26,7 +26,7 @@ def test_known_code_is_decided_by_rules_without_nemotron():
     d = decide(pay("51", method="CARD"), ask=must_not_call)
     assert d.source == Source.RULE
     assert d.action == Action.RETRY_SCHEDULED
-    assert d.idempotency_key == "pay_001:attempt-2"
+    assert d.idempotency_key.startswith("pay_001:attempt-2:")   # plus an HMAC part nobody can guess
 
 
 def test_unknown_code_goes_to_nemotron_and_gets_an_alternate_acquirer():
@@ -50,7 +50,7 @@ def test_rules_only_mode_sends_unknown_codes_to_human_review():
 
 
 def test_no_alternate_acquirer_means_prompt_customer(monkeypatch):
-    monkeypatch.setattr(config, "ACQUIRERS", ["ACQ_A"])
+    monkeypatch.setattr(config, "ACQUIRERS", {"ACQ_A": {"methods": {"CARD"}, "healthy": True}})
     d = decide(pay("96", channel="LIVE_CHECKOUT", method="CARD"), ask=must_not_call)
     assert d.action == Action.PROMPT_CUSTOMER
-    assert "no_alternate_acquirer" in d.overrides
+    assert "no_eligible_acquirer" in d.overrides

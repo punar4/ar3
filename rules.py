@@ -7,6 +7,11 @@ from dataclasses import dataclass
 
 from schemas import Action, Channel, Decision, FailedPayment, FailureCategory, Method, Source
 
+# Bump this whenever a rule changes, so every decision records which table made it.
+# Sources: ISO 8583 / Visa and Mastercard response codes; NPCI UPI response codes; PayPal Orders
+# API v2 error reference. Last reviewed 2026-12-12.
+RULES_VERSION = "2026-12-12"
+
 ONE_DAY = 24 * 60          # minutes
 THREE_DAYS = 3 * ONE_DAY
 

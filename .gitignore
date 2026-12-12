@@ -221,3 +221,8 @@ __marimo__/
 
 #freebuff
 .freebuff/
+# AR3 ledger (attempts, approvals, audit log)
+ar3.db
+ar3.db-*
+*.db-wal
+*.db-shm

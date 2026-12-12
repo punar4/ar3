@@ -27,16 +27,22 @@ try:
 except Exception:
     pass  # no secrets file locally, that's fine
 
+import secrets  # noqa: E402
+
 import actions  # noqa: E402
 import config  # noqa: E402  (imported after the key is set)
+import ledger as lg  # noqa: E402
+import limits  # noqa: E402
+import llm  # noqa: E402
 import paypal_client as pp  # noqa: E402
 from engine import decide  # noqa: E402
 from paypal_adapter import from_paypal_error  # noqa: E402
 from rules import apply_rules  # noqa: E402
 from schemas import Action, Channel, Decision, FailedPayment, Method  # noqa: E402
 
-DAILY_LLM_CAP = 100      # protects the credits on the public demo
 MAX_BATCH_ROWS = 50
+MAX_MODEL_ROWS = 10      # unknown-code rows per upload that may use the model
+_ORDER_TOKEN = re.compile(r"^[A-Z0-9]{10,36}$")
 REPO_URL = "https://github.com/punar4/ar3"
 
 st.set_page_config(page_title="AR3 · failed payment decisions", page_icon="assets/favicon.png",
@@ -46,19 +52,22 @@ st.set_page_config(page_title="AR3 · failed payment decisions", page_icon="asse
 # PayPal sends the buyer back here after they approve (?token=<order id>&PayerID=...)
 _qp = st.query_params
 if "token" in _qp and "PayerID" in _qp:
-    st.markdown("### Payment approved")
-    st.write(f"PayPal order {_qp['token']} is approved. You can close this tab and go back to AR3.")
+    # Never render URL text as markdown: someone could send a link to this domain that shows
+    # their own text or link. Only a real-looking PayPal order id is shown, as plain text.
+    token = _qp["token"] if _ORDER_TOKEN.match(str(_qp["token"])) else None
+    st.markdown("### Payment approved" if token else "### Back from PayPal")
+    st.text(f"PayPal order {token} is approved. You can close this tab and go back to AR3."
+            if token else "You can close this tab and go back to AR3.")
     st.stop()
 
 # ---------- Styles ----------
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* No third-party font requests: system fonts only, so visitors' IPs don't go to Google. */
 #MainMenu, footer, [data-testid="stHeaderActionElements"] {display: none;}
 html, body, .stApp, .stApp p, .stApp label, .stApp button, .stApp input, .stApp textarea,
 [data-testid="stMarkdownContainer"], .stApp [data-baseweb="select"] {
-    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;}
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif !important;}
 .stApp {background: #f4f3ee;}
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] .ar3-step) {
     background: #ffffff; border: 1px solid #e3e1d8 !important; border-radius: 14px !important;
@@ -90,7 +99,7 @@ html, body, .stApp, .stApp p, .stApp label, .stApp button, .stApp input, .stApp 
 .ar3-captures .n {font-size: 2rem; font-weight: 700; color: #1f5f46; line-height: 1;}
 .block-container {padding-top: 2.5rem; max-width: 1040px;}
 .ar3, .ar3 * {color: #1b1b18;}
-.ar3 code, .ar3 .mono {font-family: 'IBM Plex Mono', monospace; font-size: 0.85em;
+.ar3 code, .ar3 .mono {font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em;
     background: none; padding: 0; color: #3d3d38;}
 .ar3-head {display: flex; align-items: baseline; gap: 14px; margin-bottom: 4px;}
 .ar3-name {font-size: 1.6rem; font-weight: 600; letter-spacing: -0.01em;}
@@ -203,37 +212,58 @@ TEMPLATE_ROWS = [
 ]
 
 
-# ---------- Daily cap on model calls (shared by all visitors of this app) ----------
+# ---------- Limits on anything that costs money (model calls, PayPal calls) ----------
 @st.cache_resource
-def llm_counter() -> dict:
-    return {"day": dt.date.today(), "calls": 0}
+def guards() -> dict:
+    """Shared by all visitors. Daily totals are stored in the ledger, so restarts don't reset them."""
+    return {
+        "ledger": lg.default_ledger(),
+        "llm_day": limits.DailyCap("llm_calls", limits.LLM_CALLS_PER_DAY),
+        "llm_session": limits.SlidingWindow(limits.LLM_CALLS_PER_SESSION_HOUR, 3600),
+        "llm_ip": limits.SlidingWindow(limits.LLM_CALLS_PER_IP_HOUR, 3600),
+        "orders_day": limits.DailyCap("paypal_orders", limits.PAYPAL_ORDERS_PER_DAY),
+        "orders_session": limits.SlidingWindow(limits.PAYPAL_ORDERS_PER_SESSION_HOUR, 3600),
+        "paypal_session": limits.SlidingWindow(limits.PAYPAL_CALLS_PER_SESSION_HOUR, 3600),
+    }
 
 
-def llm_allowed() -> bool:
-    c = llm_counter()
-    if c["day"] != dt.date.today():
-        c["day"], c["calls"] = dt.date.today(), 0
-    return c["calls"] < DAILY_LLM_CAP
+def session_id() -> str:
+    return st.session_state.setdefault("sid", secrets.token_hex(8))
+
+
+def visitor_ip() -> str:
+    ctx = getattr(st, "context", None)
+    return limits.client_ip(dict(getattr(ctx, "headers", {}) or {}), getattr(ctx, "ip_address", None))
+
+
+def model_calls_left() -> bool:
+    g = guards()
+    return (g["llm_day"].used() < g["llm_day"].limit and g["llm_session"].remaining(session_id()) >= 3
+            and g["llm_ip"].remaining(visitor_ip()) >= 3)
+
+
+def counted_ask(model: str, prompt: str, thinking: bool | None) -> str:
+    """Every REAL model call is counted against the session, IP and daily limits."""
+    g = guards()
+    if not (g["llm_session"].allow(session_id()) and g["llm_ip"].allow(visitor_ip())
+            and g["llm_day"].allow()):
+        raise RuntimeError("demo model-call limit reached")
+    return llm.ask_nemotron(model, prompt, thinking)
 
 
 # ---------- Deciding ----------
-@st.cache_data(show_spinner=False)
-def decide_cached(payment_json: str, use_llm: bool) -> dict:
-    """Same payment twice = no second model call."""
-    payment = FailedPayment.model_validate_json(payment_json)
-    start = time.perf_counter()
-    decision = decide(payment, use_llm=use_llm).model_dump(mode="json")
-    decision["seconds"] = round(time.perf_counter() - start, 2)
-    return decision
-
-
 def run(payment: FailedPayment) -> tuple[dict, bool]:
-    """Returns (decision, capped). The model is used only when no rule matches and the cap allows."""
+    """Returns (decision, capped). The model is used only when no rule matches and limits allow.
+    Every decision goes through AR3's ledger (attempt count, key, audit log)."""
     needs_llm = apply_rules(payment) is None
-    use_llm = needs_llm and llm_allowed()
-    decision = decide_cached(payment.model_dump_json(), use_llm)
-    if use_llm:
-        llm_counter()["calls"] += 1
+    use_llm = needs_llm and model_calls_left()
+    start = time.perf_counter()
+    # Each demo run gets its own merchant id, so visitors never share attempt counts (otherwise
+    # the presets would hit the retry cap after a few visitors). The ledger still counts, signs
+    # and audits everything.
+    payment = payment.model_copy(update={"merchant_id": f"demo-{secrets.token_hex(8)}"})
+    decision = decide(payment, ask=counted_ask, use_llm=use_llm, ledger=guards()["ledger"]).model_dump(mode="json")
+    decision["seconds"] = round(time.perf_counter() - start, 2)
     return decision, needs_llm and not use_llm
 
 
@@ -309,9 +339,11 @@ def trail(d: dict, payment: FailedPayment, capped: bool) -> list[tuple[str, str,
 def show_decision(d: dict, payment: FailedPayment, capped: bool) -> None:
     why, _ = split_reason(d["reason"])
     facts = [
-        ("Diagnosis", CATEGORY_TEXT.get(d["category"], d["category"])),
-        ("Confidence", f"{d['confidence']:.2f}"),
-        ("Decided by", SOURCE_TEXT.get(d["source"], d["source"])),
+        # Every value is escaped, even ones that come from our own enums: one missed escape
+        # in an f-string with unsafe_allow_html is an XSS bug.
+        ("Diagnosis", html.escape(CATEGORY_TEXT.get(d["category"], str(d["category"])))),
+        ("Confidence", f"{float(d['confidence']):.2f}"),
+        ("Decided by", html.escape(SOURCE_TEXT.get(d["source"], str(d["source"])))),
         ("Time", f"{d.get('seconds', 0):.2f} s"),
     ]
     via_paypal = d.get("next_acquirer") == "PAYPAL"
@@ -320,8 +352,8 @@ def show_decision(d: dict, payment: FailedPayment, capped: bool) -> None:
     if d.get("idempotency_key"):
         facts.append(("PayPal-Request-Id" if via_paypal else "Idempotency key",
                       f"<span class='mono'>{html.escape(d['idempotency_key'])}</span>"))
-    action_text = ("Retry now through PayPal, safely" if via_paypal
-                   else ACTION_TEXT.get(d["action"], d["action"]))
+    action_text = html.escape("Retry now through PayPal, safely" if via_paypal
+                              else ACTION_TEXT.get(d["action"], str(d["action"])))
 
     facts_html = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in facts)
     trail_html = "".join(
@@ -335,7 +367,7 @@ def show_decision(d: dict, payment: FailedPayment, capped: bool) -> None:
 <div class="ar3 ar3-result">
   <div class="ar3-kicker">Recommendation</div>
   <div class="ar3-action"><span class="ar3-tone {TONE.get(d['action'], 'tone-person')}"></span>{action_text}
-    <span class="when">{wait_text(d.get('wait_minutes'))}</span></div>
+    <span class="when">{html.escape(wait_text(d.get('wait_minutes')))}</span></div>
   <p class="ar3-why">{html.escape(why)}</p>
   <dl class="ar3-facts">{facts_html}</dl>
   <div class="ar3-kicker" style="margin-bottom:6px">How it got here</div>
@@ -388,11 +420,23 @@ def paypal_tab() -> None:
         c1, c2 = st.columns([1, 1], vertical_alignment="bottom")
         amount = c1.text_input("Amount (USD)", "49.99", key="pp_amount_input")
         if c2.button("Create order", key="pp_create", type="primary", width="stretch"):
+            g = guards()
+            order = None
             try:
-                order = pp.create_order(amount, reference_id="ar3-demo")
-            except (pp.PayPalError, RuntimeError) as err:
-                st.error(f"PayPal: {err}")
+                amount = pp.check_amount(amount, config.MAX_ORDER_USD)
+            except ValueError as err:
+                st.error(str(err))
             else:
+                if not g["orders_session"].allow(session_id()):
+                    st.error("You've created enough test orders for now. Try again in an hour.")
+                elif not g["orders_day"].allow():
+                    st.error("The demo's daily limit for PayPal orders is used up. Try again tomorrow.")
+                else:
+                    try:
+                        order = pp.create_order(amount, reference_id="ar3-demo")
+                    except (pp.PayPalError, RuntimeError, ValueError) as err:
+                        st.error(f"PayPal: {err}")
+            if order:
                 st.session_state.pp_order = order
                 st.session_state.pp_amount = amount
                 st.session_state.pp_results = []
@@ -490,18 +534,38 @@ def paypal_tab() -> None:
             # Buttons stay enabled: a disabled button only wakes up after the text box loses focus,
             # which looks broken. The name is checked on click instead (execute() checks it too).
             b1, b2 = st.columns([1, 1])
+            led = guards()["ledger"]
+
+            def act(approve_first: bool) -> None:
+                if not guards()["paypal_session"].allow(session_id()):
+                    st.error("Too many PayPal calls from this session. Try again in an hour.")
+                    return
+                try:
+                    if approve_first:     # the approval is bound to this exact plan and expires
+                        actions.approve(p, who, led, session=session_id())
+                    st.session_state.pp_results.append(actions.execute(p, led))
+                except PermissionError as err:
+                    st.warning(f"Not run: {err}")
+                except (ValueError, RuntimeError) as err:
+                    st.error(f"Not run: {err}")
+
             if b1.button("Approve and run", key="pp_approve", type="primary", width="stretch"):
                 if who.strip():
-                    st.session_state.pp_results.append(actions.execute(p, order["id"], approved_by=who))
+                    act(approve_first=True)
                 else:
                     st.warning("Type the approver's name first. AR3 never acts without one.")
             if p.action == Action.RETRY_ALT_ACQUIRER and st.session_state.pp_results:
-                if b2.button("Send the same retry again", key="pp_again", width="stretch") \
-                        and who.strip():
-                    st.session_state.pp_results.append(actions.execute(p, order["id"], approved_by=who))
+                if b2.button("Approve the same retry again", key="pp_again", width="stretch"):
+                    # One approval runs a plan once, so a repeat needs a fresh approval. Same plan,
+                    # same request id: AR3 reads the order first and sends no second capture.
+                    if who.strip():
+                        act(approve_first=True)
+                    else:
+                        st.warning("Type the approver's name first. AR3 never acts without one.")
 
             for r in st.session_state.pp_results:
-                (st.success if r.ok else st.warning)(f"{r.summary} · approved by {r.approved_by} at {r.at}")
+                (st.success if r.ok else st.warning)(
+                    f"{r.summary} · approved by {r.approved_by or 'nobody'} at {r.at}")
                 if r.paypal_response:
                     with st.expander("PayPal's response"):
                         st.json(r.paypal_response)
@@ -512,11 +576,11 @@ def paypal_tab() -> None:
                 except (pp.PayPalError, RuntimeError) as err:
                     st.error(f"PayPal: {err}")
                 else:
-                    captures = sum(len(u.get("payments", {}).get("captures", []))
-                                   for u in fresh.get("purchase_units", []))
-                    st.markdown(f"<div class='ar3-captures'><span class='n'>{captures}</span>"
-                                f"<span>capture{'s' if captures != 1 else ''} on this order. Same "
-                                f"PayPal-Request-Id, so PayPal replayed the first capture instead of making a second one.</span></div>",
+                    captures = pp.capture_count(fresh)
+                    st.markdown(f"<div class='ar3-captures'><span class='n'>{int(captures)}</span>"
+                                f"<span>capture{'s' if captures != 1 else ''} on this order. AR3 reads the "
+                                f"order before every capture and sends one PayPal-Request-Id per retry, "
+                                f"so a repeat never charges twice.</span></div>",
                                 unsafe_allow_html=True)
 
     stage = 4 if st.session_state.pp_results else 3 if p else 2 if (order and e) else 1 if order else 0
@@ -673,6 +737,8 @@ with tab_batch:
             else:
                 records = json.loads(upload.getvalue())
                 records = records if isinstance(records, list) else [records]
+                if not all(isinstance(r, dict) for r in records):
+                    raise ValueError("JSON must be a list of objects, one per payment")
         except Exception as err:
             st.error(f"Couldn't read the file: {err}")
             records = []
@@ -681,9 +747,11 @@ with tab_batch:
             records = records[:MAX_BATCH_ROWS]
 
         payments = []
+        upload_merchant = f"demo-{secrets.token_hex(8)}"   # uploads never share attempt counts
         for i, rec in enumerate(records, start=1):
             clean = {key: val for key, val in rec.items() if val not in ("", None)}
             clean.setdefault("payment_id", f"row_{i}")
+            clean["merchant_id"] = upload_merchant
             try:
                 payments.append(FailedPayment.model_validate(clean))
             except ValidationError as err:
@@ -691,8 +759,16 @@ with tab_batch:
                 row_errors.append(f"Row {i}: {'.'.join(map(str, first['loc']))}: {first['msg']}")
 
         progress = st.progress(0.0, text="Deciding")
+        model_rows = 0
         for n, p in enumerate(payments, start=1):
-            d, _ = run(p)
+            # Only the first few unknown codes per upload may use the model; the rest are decided
+            # by rules or sent to a person, so one upload can't use the whole day's credits.
+            if apply_rules(p) is None:
+                model_rows += 1
+            if model_rows > MAX_MODEL_ROWS and apply_rules(p) is None:
+                d = decide(p, use_llm=False, ledger=guards()["ledger"]).model_dump(mode="json")
+            else:
+                d, _ = run(p)
             rows.append(dict(payment_id=p.payment_id, amount_paise=p.amount_paise, method=p.method.value,
                              channel=p.channel.value, error_code=p.error_code, action=d["action"],
                              category=d["category"], decided_by=d["source"],
@@ -765,11 +841,11 @@ with tab_eval:
                 st.markdown(old.read_text(encoding="utf-8"))
 
 # ---------- Footer ----------
-c = llm_counter()
+_cap = guards()["llm_day"]
 st.markdown(f"""
 <div class="ar3 ar3-foot">
-  Fast tier <span class="mono">{config.FAST_MODEL}</span>, read twice (reasoning off and on) · escalates to
-  <span class="mono">{config.ULTRA_MODEL}</span> if unsure or if the two reads disagree<br>
-  Model calls today on this demo: {c['calls']} of {DAILY_LLM_CAP} ·
+  Fast tier <span class="mono">{html.escape(config.FAST_MODEL)}</span>, read twice (reasoning off and on) · escalates to
+  <span class="mono">{html.escape(config.ULTRA_MODEL)}</span> if unsure or if the two reads disagree<br>
+  Model calls today on this demo: {_cap.used()} of {_cap.limit} ·
   <a href="{REPO_URL}">Source on GitHub</a>
 </div>""", unsafe_allow_html=True)

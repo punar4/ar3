@@ -3,8 +3,8 @@
 | | nebius_run1 | nebius_run2 | isoquant_run1 | isoquant_run2 |
 | --- | --- | --- | --- | --- |
 | Provider | nebius | nebius | isoquant | isoquant |
-| Fast model | nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B | nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B | deepseek-v4.1-flash-1017-fast | deepseek-v4.1-flash-1017-fast |
-| Ultra model | nvidia/Nemotron-3-Ultra-550b-a55b | nvidia/Nemotron-3-Ultra-550b-a55b | glm-5.3-flash | glm-5.3-flash |
+| Fast model | nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B | nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B | open-model-F | open-model-F |
+| Ultra model | nvidia/Nemotron-3-Ultra-550b-a55b | nvidia/Nemotron-3-Ultra-550b-a55b | open-model-T | open-model-T |
 | Correct decisions | 97.3% | 98.7% | 98.0% | 97.3% |
 | Unsafe actions | 0 | 0 | 0 | 0 |
 | Sent to a person | 12% | 11% | 13% | 13% |

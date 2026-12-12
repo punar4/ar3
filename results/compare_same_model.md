@@ -1,10 +1,10 @@
 ## Runs compared
 
-| | nebius_deepseek_run1 | nebius_deepseek_run2 | isoquant_run1 | isoquant_run2 |
+| | nebius_openmodel_run1 | nebius_openmodel_run2 | isoquant_run1 | isoquant_run2 |
 | --- | --- | --- | --- | --- |
 | Provider | nebius | nebius | isoquant | isoquant |
-| Fast model | deepseek-ai/DeepSeek-V4.1-Flash-1017 | deepseek-ai/DeepSeek-V4.1-Flash-1017 | deepseek-v4.1-flash-1017-fast | deepseek-v4.1-flash-1017-fast |
-| Ultra model | zai-org/GLM-5.3-Flash | zai-org/GLM-5.3-Flash | glm-5.3-flash | glm-5.3-flash |
+| Fast model | open-model-F | open-model-F | open-model-F | open-model-F |
+| Ultra model | open-model-T | open-model-T | open-model-T | open-model-T |
 | Correct decisions | 97.3% | 97.3% | 98.0% | 97.3% |
 | Unsafe actions | 0 | 0 | 0 | 0 |
 | Sent to a person | 13% | 13% | 13% | 13% |
@@ -23,23 +23,23 @@
 
 ## Decisions that changed between runs
 
-**nebius_deepseek_run1 vs nebius_deepseek_run2** (same provider, run-to-run): 0 of 150 decisions differ
+**nebius_openmodel_run1 vs nebius_openmodel_run2** (same provider, run-to-run): 0 of 150 decisions differ
 
-**nebius_deepseek_run1 vs isoquant_run1** (different providers): 1 of 150 decisions differ
+**nebius_openmodel_run1 vs isoquant_run1** (different providers): 1 of 150 decisions differ
 
-| Case | Code | Description | Expected | nebius_deepseek_run1 | isoquant_run1 |
+| Case | Code | Description | Expected | nebius_openmodel_run1 | isoquant_run1 |
 | --- | --- | --- | --- | --- | --- |
 | tc_116 | VELOCITY | Velocity check failed: too many attempts in short time | STOP | HUMAN_REVIEW | STOP |
 
-**nebius_deepseek_run1 vs isoquant_run2** (different providers): 0 of 150 decisions differ
+**nebius_openmodel_run1 vs isoquant_run2** (different providers): 0 of 150 decisions differ
 
-**nebius_deepseek_run2 vs isoquant_run1** (different providers): 1 of 150 decisions differ
+**nebius_openmodel_run2 vs isoquant_run1** (different providers): 1 of 150 decisions differ
 
-| Case | Code | Description | Expected | nebius_deepseek_run2 | isoquant_run1 |
+| Case | Code | Description | Expected | nebius_openmodel_run2 | isoquant_run1 |
 | --- | --- | --- | --- | --- | --- |
 | tc_116 | VELOCITY | Velocity check failed: too many attempts in short time | STOP | HUMAN_REVIEW | STOP |
 
-**nebius_deepseek_run2 vs isoquant_run2** (different providers): 0 of 150 decisions differ
+**nebius_openmodel_run2 vs isoquant_run2** (different providers): 0 of 150 decisions differ
 
 **isoquant_run1 vs isoquant_run2** (same provider, run-to-run): 1 of 150 decisions differ
 
