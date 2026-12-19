@@ -6,7 +6,7 @@ AR3 (**A**ssess, then **R**etry, **R**eroute or **R**efuse) is an open-source de
 
 [Live demo](https://ar3-paypal.onrender.com/) · [Video](https://youtu.be/xibzvzKGmOY) · [PayPal results](#paypal-results) · [How it decides](#how-ar3-decides) · [Run it](#run-it) · [MCP tool](docs/mcp.md)
 
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue) ![PayPal Orders API v2](https://img.shields.io/badge/PayPal-Orders%20API%20v2-003087) ![NVIDIA Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron-76B900) ![Nebius Token Factory](https://img.shields.io/badge/Nebius-Token%20Factory-black) ![Tests](https://img.shields.io/badge/tests-141%20passing-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue) ![PayPal Orders API v2](https://img.shields.io/badge/PayPal-Orders%20API%20v2-003087) ![NVIDIA Nemotron](https://img.shields.io/badge/NVIDIA-Nemotron-76B900) ![Nebius Token Factory](https://img.shields.io/badge/Nebius-Token%20Factory-black) ![Tests](https://img.shields.io/badge/tests-143%20passing-brightgreen) ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 ---
 
@@ -281,7 +281,7 @@ The checks are independent: every check runs on every decision, so two problems 
 | --- | --- |
 | Public card and UPI error codes in the rule table | The failed payments in the test set |
 | Live Nemotron calls through Nebius Token Factory | Acquirer names (placeholders) |
-| The rules, safety checks and engine (141 tests) | |
+| The rules, safety checks and engine (143 tests) | |
 
 ## What AR3 does not claim
 
@@ -324,7 +324,7 @@ Copy `.env.example` to `.env` and add your Nebius Token Factory API key. For the
 
 | Command | What it does |
 | --- | --- |
-| `python -m pytest` | Runs all 74 tests (no API keys needed; the model and PayPal are faked) |
+| `python -m pytest` | Runs all 143 tests (no API keys needed; the model and PayPal are faked) |
 | `python paypal_check.py` | Creates a sandbox order and forces seven real PayPal failures |
 | `python paypal_eval.py --runs 2` | The 31-case PayPal evaluation |
 | `python ar3_mcp.py` | Starts AR3 as an MCP server (see docs/mcp.md) |
