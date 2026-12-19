@@ -12,9 +12,9 @@ from datetime import datetime, timedelta, timezone
 
 import config
 import decline_codes as dc
-from schemas import Action, Channel, Decision, FailedPayment, FailureCategory, Method, Network, Source
+from schemas import Action, Channel, CheckResult, Decision, FailedPayment, FailureCategory, Method, Network, Source
 
-POLICY_VERSION = f"3.0+codes-{dc.TABLES_VERSION}"
+POLICY_VERSION = f"3.1+codes-{dc.TABLES_VERSION}"
 RETRIES = {Action.RETRY_ALT_ACQUIRER, Action.RETRY_SCHEDULED}
 MODEL_SOURCES = {Source.LLM_FAST, Source.LLM_ULTRA}
 
@@ -153,9 +153,19 @@ def hard_decline_never_retried(p: FailedPayment, d: Decision, h: History) -> Dec
 
 
 def dead_words_never_retried(p: FailedPayment, d: Decision, h: History) -> Decision | None:
+    """Words that mean a retry can't work: a dead card or account; or, on a recurring payment,
+    details only the absent customer can fix (wrong PIN, wrong UPI ID, card not activated...)."""
+    if d.action not in RETRIES:
+        return None
     hit = dc.find("dead", *_texts(p))
-    if hit and d.action in RETRIES:
+    if hit:
         return _stop(d, "dead_words_never_retried", f"error text says '{hit}': retrying can't work")
+    if p.channel == Channel.RECURRING:
+        hit = dc.find("wrong_details", *_texts(p))
+        if hit:
+            return _stop(d, "dead_words_never_retried",
+                         f"error text says '{hit}': only the customer can fix that, and they aren't "
+                         "here; notify them instead of retrying")
     return None
 
 
@@ -249,11 +259,36 @@ CHECKS: list[Check] = [
 ]
 
 
+# When a check has nothing to look at, the UI shows it as "not relevant" rather than a green
+# tick that would overstate what was checked. Default: a check guards retries.
+_ALWAYS = lambda p, d: True  # noqa: E731
+RELEVANT: dict[str, Callable[[FailedPayment, Decision], bool]] = {
+    "low_confidence": lambda p, d: d.action != Action.HUMAN_REVIEW,
+    "not_final_or_duplicate": lambda p, d: d.action in RETRIES | {Action.PROMPT_CUSTOMER},
+    "alt_acquirer_only_for_gateway_glitch": lambda p, d: d.action == Action.RETRY_ALT_ACQUIRER,
+    "scheduled_retry_only_for_recurring": lambda p, d: d.action == Action.RETRY_SCHEDULED,
+    "prompt_only_when_customer_present": lambda p, d: d.action == Action.PROMPT_CUSTOMER,
+    "network_rules": lambda p, d: p.method == Method.CARD and d.action in RETRIES,
+    "network_budget": lambda p, d: p.method in (Method.CARD, Method.UPI) and d.action in RETRIES,
+    "issuer_said_stop": lambda p, d: d.action in RETRIES,
+    "minimum_wait": lambda p, d: d.action == Action.RETRY_SCHEDULED,
+    "upi_off_peak": lambda p, d: (d.action == Action.RETRY_SCHEDULED and p.method == Method.UPI
+                                  and p.channel == Channel.RECURRING),
+    "suspicious_text": lambda p, d: d.action in RETRIES | {Action.PROMPT_CUSTOMER},
+}
+
+
 def apply_policy(payment: FailedPayment, decision: Decision, history: History | None = None) -> Decision:
-    """Run every check, in order, on the latest version of the decision."""
+    """Run every check, in order, on the latest version of the decision, and record what each
+    one did: changed it, passed it, or had nothing to check."""
     history = history or History()
+    results: list[CheckResult] = []
     for check in CHECKS:
+        relevant = RELEVANT.get(check.__name__, lambda p, d: d.action in RETRIES)(payment, decision)
         changed = check(payment, decision, history)
         if changed is not None:
             decision = changed
-    return decision.model_copy(update={"policy_version": POLICY_VERSION})
+            results.append(CheckResult(name=check.__name__, status="changed"))
+        else:
+            results.append(CheckResult(name=check.__name__, status="passed" if relevant else "not_relevant"))
+    return decision.model_copy(update={"policy_version": POLICY_VERSION, "checks": results})

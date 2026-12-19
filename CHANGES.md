@@ -102,3 +102,10 @@ Fixes every finding from two independent code reviews. See SECURITY.md.
 - Model names removed from public docs and results; prices.json keeps only Nemotron
 - Independent review, round 2 (11 findings, all fixed): retry-cap bypass by repeating an attempt number; advice codes lost on repeats; hidden characters and look-alike letters; MCP payment mix-ups; single-use approvals; per-card network budgets (card_ref); read timeouts and 5xx on capture reconciled; UPI off-peak applied in policy; kill switch read on every write; stuck jobs swept to review; keyed audit chain with exportable head; atomic daily caps; chunked bodies refused; demo runs isolated
 - Tests: 74 → 141
+
+## 2026-12-20 (v3.1)
+
+- Safety check `dead_words_never_retried` now also stops a recurring retry when the error says the customer's details are wrong (wrong PIN, wrong UPI ID, CVV failure, card not activated, authentication required...). The customer isn't there to fix them; notify them instead. Live checkout still asks the customer. Still 17 checks.
+- Every decision now lists all 17 safety checks with what each did: passed, not relevant, or changed the decision (`checks`), for the UI's safety row and the audit log.
+- Replaying held-out run 1's decisions through the new policy: unsafe 3 → 0, correct 81% → 86%, no decision made worse. This set was used to find the fix, so it is not a held-out result; a fresh held-out set (v2) is needed for that.
+- Tests: 143 → 147

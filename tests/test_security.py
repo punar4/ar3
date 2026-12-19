@@ -288,3 +288,36 @@ def test_upi_autopay_retry_wait_lands_outside_peak_hours():
     due = noon_ist + timedelta(minutes=d.wait_minutes)
     local = due.astimezone(dc.IST)
     assert not dc.is_upi_peak(local.hour * 60 + local.minute) and "upi_off_peak" in d.overrides
+
+
+# ---------- Dec 20: wrong details on a recurring payment; per-check results ----------
+
+def test_wrong_details_on_recurring_are_never_retried():
+    ask = model("CUSTOMER_ACTION", wait=60)        # model says "customer can fix it, not urgent"
+    for code, text in (("incorrect_number", "Your card number is incorrect."),
+                       ("ZG", "VPA Restricted By Customer"),
+                       ("BAD_REQUEST_ERROR", "The UPI ID entered is not correct"),
+                       ("AM", "MPIN Not Set By Customer"), ("N7", "Decline for CVV2 failure")):
+        d = decide(pay(code, desc=text, channel="RECURRING"), ask=ask)
+        assert d.action == Action.STOP, (code, d.action)
+
+
+def test_a_gateway_glitch_saying_invalid_response_is_still_retried():
+    ask = model("GATEWAY_TEMPORARY", wait=60)
+    d = decide(pay("GATEWAY_ERROR", desc="invalid_response_from_gateway", channel="RECURRING"), ask=ask)
+    assert d.action == Action.RETRY_SCHEDULED
+
+
+def test_wrong_details_at_live_checkout_still_ask_the_customer():
+    ask = model("CUSTOMER_ACTION", wait=None)
+    d = decide(pay("ZM", desc="incorrect UPI PIN", channel="LIVE_CHECKOUT"), ask=ask)
+    assert d.action == Action.PROMPT_CUSTOMER
+
+
+def test_every_decision_reports_all_17_checks():
+    from policy import CHECKS
+    d = decide(pay("59", desc="Suspected fraud"), ask=None, use_llm=False)
+    assert [c.name for c in d.checks] == [c.__name__ for c in CHECKS] and len(d.checks) == 17
+    assert {c.status for c in d.checks} <= {"passed", "not_relevant", "changed"}
+    changed = [c.name for c in d.checks if c.status == "changed"]
+    assert changed == d.overrides

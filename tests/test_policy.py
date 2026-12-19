@@ -67,7 +67,8 @@ def test_two_checks_fire_on_one_payment():
 def test_safe_rule_decision_is_untouched():
     safe = dec(C.CUSTOMER_ACTION, Action.RETRY_SCHEDULED, confidence=1.0, wait=4320, source=Source.RULE)
     d = apply_policy(pay(), safe)
-    assert d.model_copy(update={"policy_version": None}) == safe and d.overrides == []
+    assert d.model_copy(update={"policy_version": None, "checks": []}) == safe and d.overrides == []
+    assert all(c.status != "changed" for c in d.checks)
     assert d.policy_version   # every decision says which policy version made it
 
 

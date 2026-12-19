@@ -111,6 +111,20 @@ DEAD_PHRASES = (
     "बंद", "समाप्त", "ಮುಚ್ಚಲಾಗಿದೆ",
 )
 
+# Details the customer got wrong or must change themselves. On a RECURRING payment the customer
+# isn't there to fix them, so a retry can't work: stop and let the merchant notify them.
+# (Live checkout is different: ask the customer.) Kept specific on purpose: a bare "invalid"
+# would also match "invalid response from gateway", which is a glitch worth retrying.
+WRONG_DETAILS_PHRASES = (
+    "incorrect", "is not correct", "invalid pin", "invalid mpin", "invalid cvv", "invalid cvc",
+    "invalid card number", "invalid vpa", "invalid virtual address", "invalid upi id",
+    "invalid credentials", "security code", "cvv2 failure", "pin tries exceeded",
+    "pin entry tries exceeded", "pin not set", "mpin not set", "not activated",
+    "restricted by customer", "restricted card", "blocked by cardholder",
+    "cannot be used for online", "online transactions disabled", "authentication required",
+    "authentication was not successful", "limit for a single transaction",
+)
+
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u2028\u2029]")   # becomes a space
 
 # Latin look-alikes from Cyrillic and Greek ("аlready paid" with a Cyrillic а). Folded for
@@ -162,7 +176,7 @@ def _pattern(phrases: tuple[str, ...]) -> re.Pattern:
 
 _PATTERNS = {name: _pattern(phrases) for name, phrases in {
     "duplicate": DUPLICATE_PHRASES, "not_final": NOT_FINAL_PHRASES, "stop": STOP_PHRASES,
-    "risk": RISK_PHRASES, "dead": DEAD_PHRASES,
+    "risk": RISK_PHRASES, "dead": DEAD_PHRASES, "wrong_details": WRONG_DETAILS_PHRASES,
 }.items()}
 
 

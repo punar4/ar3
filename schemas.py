@@ -4,6 +4,7 @@ import re
 import unicodedata
 from datetime import datetime
 from enum import StrEnum
+from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -129,6 +130,13 @@ class FailedPayment(BaseModel):
 
 # What goes out :
 
+class CheckResult(BaseModel):
+    """What one safety check did to this decision (for the UI's safety row and the audit log)."""
+
+    name: str
+    status: Literal["passed", "not_relevant", "changed"]
+
+
 class Decision(BaseModel):
     """AR3's recommendation for one failed payment. AR3 never moves money; it only recommends."""
 
@@ -140,6 +148,7 @@ class Decision(BaseModel):
     source: Source
     wait_minutes: int | None = Field(default=None, ge=0)   # only for RETRY_SCHEDULED
     overrides: list[str] = Field(default_factory=list)     # safety checks that changed the decision
+    checks: list[CheckResult] = Field(default_factory=list)  # every safety check and what it did
     next_acquirer: str | None = None       # for RETRY_ALT_ACQUIRER: which acquirer to retry through
     idempotency_key: str | None = None     # for retries: unique key so a retry can't charge twice
     agreeing_reads: int | None = None      # how many independent model reads agreed (None = rule)
