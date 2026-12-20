@@ -90,3 +90,36 @@ def test_demo_presets_are_valid_payments():
     from schemas import FailedPayment
     for p in api.DEMO_PRESETS:
         FailedPayment(payment_id="demo", **{k: v for k, v in p.items() if k != "name"})
+
+
+def test_cors_allows_only_listed_sites(monkeypatch):
+    import importlib
+    monkeypatch.setenv("AR3_CORS_ORIGINS", "https://ar3.punar4.workers.dev")
+    monkeypatch.setenv("AR3_CORS_ORIGIN_REGEX", r"https://[a-z0-9-]+\.lovable\.app")
+    mod = importlib.reload(api)
+    c = TestClient(mod.app)
+    ok = lambda origin: c.get("/healthz", headers={"Origin": origin}).headers.get("access-control-allow-origin")
+    assert ok("https://ar3.punar4.workers.dev") == "https://ar3.punar4.workers.dev"
+    assert ok("https://id-preview--abc123.lovable.app") == "https://id-preview--abc123.lovable.app"
+    assert ok("https://evil.example") is None
+    assert ok("http://x.lovable.app") is None
+    monkeypatch.delenv("AR3_CORS_ORIGIN_REGEX")
+    importlib.reload(api)
+
+
+def test_trace_follows_one_failure_and_stays_private(client):
+    r = client.post("/v1/decide", json=BODY, headers={"X-API-Key": KEY_A}).json()
+    tid = r["trace_id"]
+    assert tid.startswith("tr_") and len(tid) == 27
+    t = client.get(f"/v1/trace/{tid}", headers={"X-API-Key": KEY_A})
+    assert t.status_code == 200 and t.json()["events"][0]["kind"] == "decision"
+    assert "error_description" not in str(t.json())               # free text never stored
+    assert client.get(f"/v1/trace/{tid}", headers={"X-API-Key": KEY_B}).status_code == 404   # other merchant
+    assert client.get(f"/v1/demo/trace/{tid}").status_code == 404                           # not a demo decision
+    assert client.get("/v1/demo/trace/../../etc").status_code == 404
+
+
+def test_demo_trace_works_for_demo_decisions():
+    c = TestClient(api.app)
+    tid = c.post("/v1/demo/decide", json=BODY).json()["trace_id"]
+    assert c.get(f"/v1/demo/trace/{tid}").json()["events"][0]["kind"] == "decision"

@@ -149,6 +149,7 @@ class Decision(BaseModel):
     wait_minutes: int | None = Field(default=None, ge=0)   # only for RETRY_SCHEDULED
     overrides: list[str] = Field(default_factory=list)     # safety checks that changed the decision
     checks: list[CheckResult] = Field(default_factory=list)  # every safety check and what it did
+    trace_id: str | None = None   # one ID that follows this failure through decision, approval and action
     next_acquirer: str | None = None       # for RETRY_ALT_ACQUIRER: which acquirer to retry through
     idempotency_key: str | None = None     # for retries: unique key so a retry can't charge twice
     agreeing_reads: int | None = None      # how many independent model reads agreed (None = rule)

@@ -243,3 +243,17 @@ def test_daily_cap_never_overshoots(led):
     from limits import DailyCap
     cap = DailyCap("t", 3, led)
     assert [cap.allow() for _ in range(5)] == [True, True, True, False, False]
+
+
+def test_trace_links_decision_approval_and_execution(led, paypal):
+    from schemas import FailedPayment
+    from engine import decide
+    d = decide(FailedPayment(payment_id="ORDER1234567890", amount_paise=4999, method="PAYPAL",
+                             channel="LIVE_CHECKOUT", error_code="INTERNAL_SERVER_ERROR",
+                             acquirer="PAYPAL"), use_llm=False, ledger=led)
+    p = actions.plan(d, ORDER)
+    assert p.trace_id == d.trace_id
+    actions.approve(p, "ops", led)
+    actions.execute(p, led)
+    kinds = [e["kind"] for e in led.trace(d.trace_id)]
+    assert kinds[0] == "decision" and "approval" in kinds and "execution" in kinds

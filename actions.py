@@ -39,6 +39,7 @@ class Plan:
     customer_link: str | None = None
     run_at: str | None = None      # for scheduled retries (ISO time, UTC)
     decision_signature: str | None = None
+    trace_id: str | None = None    # links the plan, approval and execution back to the decision
 
     @property
     def plan_hash(self) -> str:
@@ -74,7 +75,7 @@ def plan(decision: Decision, order: dict, method: Method | None = None) -> Plan:
     order_id = pp.check_order_id(order["id"])
     amount, currency = pp.order_amount(order)
     common = {"order_id": order_id, "amount": amount, "currency": currency,
-              "decision_signature": decision.signature}
+              "decision_signature": decision.signature, "trace_id": decision.trace_id}
     a = decision.action
     if a == Action.RETRY_ALT_ACQUIRER:
         return Plan(a, "Retry the capture now, safely", f"POST /v2/checkout/orders/{order_id}/capture",
@@ -108,7 +109,10 @@ def approve(p: Plan, approver: str, ledger: lg.Ledger, session: str | None = Non
     if p.run_at:   # a scheduled retry must stay approved until it runs
         run_at = datetime.fromisoformat(p.run_at)
         ttl += max(0, int((run_at - datetime.now(timezone.utc)).total_seconds() // 60))
-    return ledger.approve(p.plan_hash, name, ttl, session)
+    record = ledger.approve(p.plan_hash, name, ttl, session)
+    ledger.log("approval", {"trace_id": p.trace_id, "plan_hash": p.plan_hash, "approver": name,
+                            "action": p.action, "expires_at": record["expires_at"]})
+    return record
 
 
 def _check_approval(p: Plan, ledger: lg.Ledger) -> dict:
@@ -134,7 +138,8 @@ def _reconcile(p: Plan, approver: str, now: str, ledger: lg.Ledger, why: str) ->
     if after is not None and pp.capture_count(after) > 0:
         return Result(True, f"Capture went through (confirmed after {why})", approver, now,
                       after.get("_http_status"), after)
-    ledger.log("unknown_outcome", {"order_id": p.order_id, "request_id": p.request_id, "why": why})
+    ledger.log("unknown_outcome", {"trace_id": p.trace_id, "order_id": p.order_id,
+                                   "request_id": p.request_id, "why": why})
     return Result(False, f"Outcome unclear after {why}; sent to a person. Do not resend.",
                   approver, now, None, after, needs_review=True)
 
@@ -200,7 +205,7 @@ def execute(p: Plan, ledger: lg.Ledger, mock_error: str | None = None) -> Result
         result = Result(False, f"Not run: {e}. Nothing was captured; check and approve again.",
                         approver, now, needs_review=True)
     finally:                                  # every attempt is audited, even a crash
-        ledger.log("execution", {"plan": p.to_dict(), "ok": result.ok, "summary": result.summary,
+        ledger.log("execution", {"trace_id": p.trace_id, "plan": p.to_dict(), "ok": result.ok, "summary": result.summary,
                                  "approver": approver, "paypal_status": result.paypal_status})
     return result
 
@@ -220,5 +225,6 @@ def run_job(job: dict, ledger: lg.Ledger) -> Result:
         result = Result(False, f"PayPal refused: {e.issue}", "", now, e.status, e.raw)
     except (pp.PayPalUnavailable, pp.ExecutionDisabled) as e:
         result = Result(False, f"Not run: {e}", "", now, needs_review=True)
-    ledger.log("scheduled_run", {"job": job["id"], "ok": result.ok, "summary": result.summary})
+    ledger.log("scheduled_run", {"trace_id": p.trace_id, "job": job["id"], "ok": result.ok,
+                                 "summary": result.summary})
     return result

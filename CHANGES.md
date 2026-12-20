@@ -109,3 +109,10 @@ Fixes every finding from two independent code reviews. See SECURITY.md.
 - Every decision now lists all 17 safety checks with what each did: passed, not relevant, or changed the decision (`checks`), for the UI's safety row and the audit log.
 - Replaying held-out run 1's decisions through the new policy: unsafe 3 → 0, correct 81% → 86%, no decision made worse. This set was used to find the fix, so it is not a held-out result; a fresh held-out set (v2) is needed for that.
 - Tests: 143 → 147
+
+## 2026-12-21 (v3.2)
+
+- Trace ID: every decision gets a random `trace_id`; the approval, execution, scheduled run and unknown-outcome events carry it. `GET /v1/trace/{id}` (API key, own merchant only) and `GET /v1/demo/trace/{id}` (demo decisions only) return the whole timeline.
+- Data minimisation: the audit log no longer stores the free-text error description (it can hold names, phone numbers or UPI IDs); codes and the decision are kept.
+- CORS: optional https-only pattern `AR3_CORS_ORIGIN_REGEX` for changing addresses such as Lovable previews.
+- Tests: 147 → 151

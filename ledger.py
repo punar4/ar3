@@ -263,6 +263,13 @@ class Ledger:
             return False
         return True
 
+    def trace(self, trace_id: str, limit: int = 200) -> list[dict]:
+        """Every audit event for one failure, oldest first: decision, approval, execution..."""
+        rows = self._db.execute(
+            "SELECT * FROM audit_log WHERE json_extract(payload, '$.trace_id') = ? ORDER BY seq LIMIT ?",
+            (trace_id, limit))
+        return [dict(r) | {"payload": json.loads(r["payload"])} for r in rows]
+
     def events(self, kind: str | None = None, limit: int = 100) -> list[dict]:
         sql = "SELECT * FROM audit_log" + (" WHERE kind=?" if kind else "") + " ORDER BY seq DESC LIMIT ?"
         args = (kind, limit) if kind else (limit,)

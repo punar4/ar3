@@ -18,6 +18,7 @@ Security:
 
 import hmac
 import os
+import re
 import secrets
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -41,8 +42,14 @@ _rate = limits.SlidingWindow(REQUESTS_PER_MINUTE, 60)
 # The web UI (Lovable / Next.js) runs on another origin. Only origins listed in
 # AR3_CORS_ORIGINS (comma-separated, exact https URLs) may call the API from a browser.
 _origins = [o.strip() for o in os.environ.get("AR3_CORS_ORIGINS", "").split(",") if o.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_methods=["GET", "POST"],
-                   allow_headers=["Content-Type", "X-API-Key"], max_age=600)
+# Optional pattern for sites whose exact address changes (e.g. Lovable preview links):
+# AR3_CORS_ORIGIN_REGEX=https://[a-z0-9-]+\.lovable\.app  (full match, https only)
+_origin_regex = os.environ.get("AR3_CORS_ORIGIN_REGEX", "").strip() or None
+if _origin_regex and not _origin_regex.startswith("https://"):
+    _origin_regex = None   # never allow plain-http or catch-all patterns
+app.add_middleware(CORSMiddleware, allow_origins=_origins, allow_origin_regex=_origin_regex,
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-API-Key"],
+                   max_age=600)
 
 # Public demo: no key (a key in a browser is public anyway), so it gets tight limits instead.
 DEMO_PER_IP_PER_HOUR = int(os.environ.get("AR3_DEMO_PER_IP_HOUR", "30"))
@@ -158,6 +165,31 @@ def decide(body: DecideRequest, merchant: str = Depends(merchant_for)) -> dict:
 
     decision = engine.decide(payment, ask=counted, use_llm=body.use_model, ledger=lg.default_ledger())
     return decision.model_dump(mode="json")
+
+
+_TRACE_ID = re.compile(r"^tr_[0-9a-f]{24}$")
+
+
+def _timeline(trace_id: str, merchant_test) -> dict:
+    if not _TRACE_ID.match(trace_id):
+        raise HTTPException(404, "no such trace")
+    events = lg.default_ledger().trace(trace_id)
+    if not events or not merchant_test(events[0]["payload"].get("merchant_id", "")):
+        raise HTTPException(404, "no such trace")   # same answer as "not yours": nothing leaks
+    return {"trace_id": trace_id, "events": [
+        {"at": e["at"], "kind": e["kind"], "detail": e["payload"]} for e in events]}
+
+
+@app.get("/v1/trace/{trace_id}")
+def trace(trace_id: str, merchant: str = Depends(merchant_for)) -> dict:
+    """The whole story of one failure, for this merchant only."""
+    return _timeline(trace_id, lambda m: m == merchant)
+
+
+@app.get("/v1/demo/trace/{trace_id}")
+def demo_trace(trace_id: str) -> dict:
+    """Demo decisions only (their own sandbox merchants); trace IDs are random and unguessable."""
+    return _timeline(trace_id, lambda m: m.startswith("demo-"))
 
 
 @app.post("/v1/verify")

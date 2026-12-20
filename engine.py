@@ -7,6 +7,7 @@ With a ledger (the normal case), AR3 counts attempts itself, so a caller can't r
 cap or get a fresh idempotency key by resending an old attempt number.
 """
 
+import secrets
 from datetime import timedelta
 
 import config
@@ -117,13 +118,17 @@ def decide(payment: FailedPayment, ask: AskFn = ask_nemotron, use_llm: bool = Tr
                else lg.derive_key(payment.merchant_id, payment.payment_id, next_attempt))
     decision = _add_retry_details(payment, decision, key)          # 4. what the merchant needs
     decision = decision.model_copy(update={
+        "trace_id": "tr_" + secrets.token_hex(12),   # random: can't be guessed or enumerated
         "attempt_number": payment.attempt_number,
         "policy_version": f"{decision.policy_version}+rules-{RULES_VERSION}",
     })
     decision = sign_decision(decision)
     if ledger is not None:
-        ledger.log("decision", {"merchant_id": payment.merchant_id, "payment_id": payment.payment_id,
-                                "error_code": payment.error_code, "channel": payment.channel,
-                                "method": payment.method, "decision": decision.model_dump(mode="json")})
+        # Data minimisation: the audit log keeps codes and the decision, never the free-text error
+        # description (it can contain names, phone numbers or UPI IDs).
+        ledger.log("decision", {"trace_id": decision.trace_id, "merchant_id": payment.merchant_id,
+                                "payment_id": payment.payment_id, "error_code": payment.error_code,
+                                "channel": payment.channel, "method": payment.method,
+                                "decision": decision.model_dump(mode="json")})
     return decision
 

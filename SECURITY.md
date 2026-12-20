@@ -24,6 +24,8 @@ AR3 decides what to do after a payment fails and, with a person's approval, can 
 | Something goes wrong in production | Kill switch `AR3_EXECUTION_ENABLED=false` blocks every PayPal write (orders and captures), read on every call, so a running app or worker obeys without a restart | `config.py`, `paypal_client.py`, `actions.py` |
 | Worker dies mid-job | Jobs left running are swept to human review, never rerun | `ledger.py`, `worker.py` |
 | Tampered decision passed downstream | HMAC signature on every decision (`AR3_SECRET`), `/v1/verify` | `engine.py`, `api.py` |
+| "What happened to this payment?" | One random trace ID links the decision, approval, execution and outcome; `/v1/trace/{id}` shows the timeline, to the owning merchant only | `engine.py`, `actions.py`, `api.py` |
+| Personal data in error text | The audit log stores codes and the decision, not the free-text description | `engine.py` |
 | Disputes: "who approved this?" | Append-only audit log chained with a keyed hash (HMAC with `AR3_SECRET`); `verify_log()` detects edits, and rows cut off the end when you compare with a head exported earlier (`head()`) | `ledger.py` |
 | Demo used as a free model or PayPal proxy | Per-session, per-IP and daily caps counting real calls (atomic check-and-count); order caps; amount limits; each demo run has its own merchant id, so visitors don't share attempt counts | `limits.py`, `app.py` |
 | API abuse | Constant-time API-key check, per-key rate limit, 8 KB body cap (chunked bodies refused), merchant from the key, docs off | `api.py` |
