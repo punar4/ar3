@@ -116,3 +116,8 @@ Fixes every finding from two independent code reviews. See SECURITY.md.
 - Data minimisation: the audit log no longer stores the free-text error description (it can hold names, phone numbers or UPI IDs); codes and the decision are kept.
 - CORS: optional https-only pattern `AR3_CORS_ORIGIN_REGEX` for changing addresses such as Lovable previews.
 - Tests: 147 → 151
+
+## 2026-12-24 (v3.3)
+
+- Demo batch: `GET /v1/demo/batch/sample` (12 realistic failures: cards, UPI, PayPal, fraud, duplicate, prompt injection) and `POST /v1/demo/batch` (up to 15 payments; one money summary: at risk, safe to retry, ask customer, stopped, to a person). Counts as one demo request; at most 5 unknown rows use the AI.
+- Tests: 151 → 153

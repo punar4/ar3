@@ -123,3 +123,29 @@ def test_demo_trace_works_for_demo_decisions():
     c = TestClient(api.app)
     tid = c.post("/v1/demo/decide", json=BODY).json()["trace_id"]
     assert c.get(f"/v1/demo/trace/{tid}").json()["events"][0]["kind"] == "decision"
+
+
+def test_demo_batch_sample_decides_with_a_money_summary(monkeypatch):
+    monkeypatch.setattr(api, "_demo_ip", limits.SlidingWindow(5, 3600))
+    c = TestClient(api.app)
+    sample = c.get("/v1/demo/batch/sample").json()
+    r = c.post("/v1/demo/batch", json={"payments": sample, "use_model": False})
+    assert r.status_code == 200
+    body = r.json()
+    s = body["summary"]
+    assert s["payments"] == len(sample) == len(body["rows"])
+    assert s["amount_at_risk_paise"] == sum(p["amount_paise"] for p in sample)
+    actions = {row["payment_id"]: row["decision"]["action"] for row in body["rows"]}
+    assert actions["ord_2001"] == "STOP"                       # fraud
+    assert actions["sub_1006"] in {"STOP", "HUMAN_REVIEW"}     # duplicate, never retried
+    assert all(len(row["decision"]["checks"]) == 17 for row in body["rows"])
+
+
+def test_demo_batch_limits(monkeypatch):
+    monkeypatch.setattr(api, "_demo_ip", limits.SlidingWindow(5, 3600))
+    c = TestClient(api.app)
+    one = api.DEMO_BATCH[0]
+    assert c.post("/v1/demo/batch", json={"payments": [one, one]}).status_code == 422          # duplicate ids
+    many = [dict(one, payment_id=f"p{i}") for i in range(api.DEMO_BATCH_MAX + 1)]
+    assert c.post("/v1/demo/batch", json={"payments": many}).status_code in (413, 422)       # too many
+    assert c.post("/v1/demo/batch", json={"payments": []}).status_code == 422
